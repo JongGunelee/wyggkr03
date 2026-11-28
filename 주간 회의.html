@@ -95,7 +95,7 @@
 
     <style>
         body {
-            font-family: '맑은 고딕', sans-serif;
+            font-family: var(--doc-standard-font, '맑은 고딕', sans-serif);
             background-color: #fcfcfc;
             margin: 0;
             padding: 0;
@@ -6462,6 +6462,1171 @@
         right: max(10px, env(safe-area-inset-right)) !important;
     }
 }
+
+/* START: 통합 타이포그래피·서식 인스펙터·부분/일괄 수정 스튜디오·스마트 붙여넣기 CSS */
+.text-format-toolbar .toolbar-font-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    max-width: 118px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f1f5f9;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+.text-format-toolbar .toolbar-font-trigger:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+.text-format-toolbar .toolbar-font-trigger.active {
+    background: #007acc;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+.text-format-toolbar .toolbar-font-trigger.is-foreign {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.72);
+    color: #fde68a;
+}
+.text-format-toolbar .toolbar-font-trigger .font-trigger-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 82px;
+    pointer-events: none;
+}
+.text-format-toolbar .toolbar-font-trigger .font-trigger-caret {
+    font-size: 10px;
+    opacity: 0.85;
+    pointer-events: none;
+}
+.text-format-toolbar .toolbar-unify-btn {
+    width: auto !important;
+    padding: 0 8px !important;
+    gap: 3px;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    background: rgba(14, 165, 233, 0.22) !important;
+    border: 1px solid rgba(56, 189, 248, 0.45) !important;
+    color: #e0f2fe !important;
+    white-space: nowrap;
+}
+.text-format-toolbar .toolbar-unify-btn:hover {
+    background: rgba(14, 165, 233, 0.42) !important;
+    color: #ffffff !important;
+}
+.text-format-toolbar .toolbar-unify-btn.needs-unify {
+    background: rgba(245, 158, 11, 0.28) !important;
+    border-color: rgba(251, 191, 36, 0.8) !important;
+    color: #fef3c7 !important;
+}
+
+/* 폰트 & 서식 인스펙터 팝오버 (플로팅 툴바 내장) */
+.text-font-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 318px;
+    max-width: calc(100vw - 16px);
+    background: rgba(22, 25, 34, 0.98) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 11px 12px !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55) !important;
+    z-index: 35120 !important;
+    color: #f1f5f9;
+    user-select: none;
+    -webkit-user-select: none;
+    box-sizing: border-box;
+    text-align: left;
+}
+.text-font-popover.popover-above {
+    top: auto !important;
+    bottom: calc(100% + 8px) !important;
+}
+.text-font-popover .font-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.text-font-popover .font-popover-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+.text-font-popover .font-popover-close-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.text-font-popover .font-popover-close-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+.typo-diag-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 8px 9px;
+    margin-bottom: 9px;
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+.typo-diag-card.is-foreign {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(251, 191, 36, 0.45);
+}
+.typo-diag-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+.typo-diag-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+}
+.typo-diag-card.is-foreign .typo-diag-status {
+    background: rgba(245, 158, 11, 0.25);
+    color: #fde68a;
+}
+.typo-diag-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+    color: #cbd5e1;
+}
+.typo-diag-row strong {
+    color: #94a3b8;
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 34px;
+}
+.typo-diag-row span {
+    color: #f8fafc;
+    word-break: break-word;
+}
+.typo-diag-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+}
+.typo-diag-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.11);
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+.typo-font-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 9px;
+}
+.typo-font-option-btn {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+.typo-font-option-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+.typo-font-option-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    font-weight: 700;
+}
+.typo-unify-options {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.typo-preserve-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+.typo-preserve-label input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    margin: 0 !important;
+    accent-color: #38bdf8;
+}
+.typo-unify-btn-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+.typo-action-btn {
+    padding: 7px 8px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+.typo-action-btn.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+}
+.typo-action-btn.primary:hover {
+    filter: brightness(1.1);
+}
+.typo-action-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #e2e8f0;
+}
+.typo-action-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+.typo-action-btn.studio-open {
+    grid-column: 1 / -1;
+    background: rgba(99, 102, 241, 0.22);
+    border-color: rgba(129, 140, 248, 0.5);
+    color: #e0e7ff;
+}
+.typo-action-btn.studio-open:hover {
+    background: rgba(99, 102, 241, 0.4);
+    color: #ffffff;
+}
+
+/* 일반 화면 전용 실시간 서식 바 (확대 편집창과 동일한 서식 확인·수정 UX 제공) */
+#normalLiveFormatBar {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 34500;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    color: #1e293b;
+    font-size: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+    box-sizing: border-box;
+    max-width: calc(100vw - 36px);
+}
+#normalLiveFormatBar.visible {
+    display: inline-flex;
+}
+body.focused-editor-active #normalLiveFormatBar {
+    display: none !important;
+}
+#normalFormatInspectorChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.15s ease;
+}
+#normalFormatInspectorChip:hover {
+    border-color: #0284c7;
+    background: #f0f9ff;
+}
+#normalFormatInspectorChip.is-foreign {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+#normalFormatInspectorChip .chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+#normalFormatInspectorChip.is-foreign .chip-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+#normalFormatInspectorChip .chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#normalOpenStudioBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #6366f1;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#normalOpenStudioBtn:hover {
+    background: #e0e7ff;
+}
+#normalQuickUnifyBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #0284c7;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#normalQuickUnifyBtn.needs-unify {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: #d97706;
+}
+#normalBarCloseBtn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+#normalBarCloseBtn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+/* 확대 편집창 헤더 전용 실시간 서식 바 */
+#focusedTypographyBar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-right: 6px;
+}
+#focusedFormatInspectorChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2;
+    cursor: pointer;
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.15s ease;
+}
+#focusedFormatInspectorChip:hover {
+    border-color: #0284c7 !important;
+    background: #f0f9ff !important;
+}
+#focusedFormatInspectorChip.is-foreign {
+    background: #fffbeb !important;
+    border-color: #f59e0b !important;
+    color: #92400e !important;
+}
+#focusedFormatInspectorChip .chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+#focusedFormatInspectorChip.is-foreign .chip-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+#focusedFormatInspectorChip .chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#focusedPasteModeBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px !important;
+    border-radius: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#focusedPasteModeBtn.mode-smart {
+    background: #ecfeff !important;
+    border-color: #06b6d4 !important;
+    color: #0e7490 !important;
+}
+#focusedPasteModeBtn.mode-plain {
+    background: #f1f5f9 !important;
+    border-color: #64748b !important;
+    color: #334155 !important;
+}
+#focusedUnifyFormatBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    border: 1px solid #0284c7 !important;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb) !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#focusedUnifyFormatBtn:hover {
+    filter: brightness(1.08);
+}
+#focusedUnifyFormatBtn.needs-unify {
+    background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+    border-color: #d97706 !important;
+}
+
+/* 일반 화면 & 확대 편집창 100% 공용: 통합 서식 진단 · 부분/일괄 수정 스튜디오 */
+#unifiedFormatStudio {
+    position: fixed;
+    left: 18px;
+    bottom: 66px;
+    width: 396px;
+    max-width: calc(100vw - 24px);
+    max-height: min(82vh, 690px);
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    padding: 13px 14px;
+    z-index: 36500;
+    color: #0f172a;
+    box-sizing: border-box;
+    display: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+body.focused-editor-active #unifiedFormatStudio {
+    left: auto;
+    right: 16px;
+    top: 56px;
+    bottom: auto;
+    z-index: 36500;
+}
+#unifiedFormatStudio.open {
+    display: block;
+    animation: studioFadeIn 0.16s ease-out;
+}
+@keyframes studioFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.ufs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.ufs-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.ufs-context-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+.ufs-close-btn {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 7px;
+    border-radius: 6px;
+}
+.ufs-close-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+.ufs-section-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #475569;
+    margin: 9px 0 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.ufs-diag-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.48;
+}
+.ufs-diag-box.is-foreign {
+    background: #fffbeb;
+    border-color: #fcd34d;
+}
+.ufs-diag-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+}
+.ufs-diag-row strong {
+    color: #64748b;
+    min-width: 44px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+}
+.ufs-diag-row span {
+    color: #0f172a;
+    word-break: break-word;
+}
+.ufs-color-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.25);
+    vertical-align: middle;
+    margin-right: 4px;
+}
+.ufs-inventory-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+}
+.ufs-inv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+.ufs-inv-chip:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+.ufs-inv-chip.is-foreign {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+}
+.ufs-scope-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 9px;
+}
+.ufs-scope-btn {
+    padding: 6px 4px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+}
+.ufs-scope-btn.active {
+    background: #ffffff;
+    color: #0284c7;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+.ufs-edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 94px;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+.ufs-select,
+.ufs-num-input {
+    height: 34px;
+    padding: 4px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 12px;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    width: 100%;
+}
+.ufs-size-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+.ufs-mini-pill {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ufs-mini-pill:hover {
+    border-color: #0284c7;
+    background: #f0f9ff;
+}
+.ufs-mini-pill.active {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+.ufs-style-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+.ufs-style-toggle {
+    min-width: 34px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.ufs-style-toggle.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+}
+.ufs-style-toggle.clear-btn {
+    margin-left: auto;
+    font-size: 11px;
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+.ufs-swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+}
+.ufs-swatch-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    min-width: 44px;
+}
+.ufs-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 23, 42, 0.2);
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: transform 0.12s ease;
+}
+.ufs-swatch:hover {
+    transform: scale(1.12);
+}
+.ufs-swatch.selected {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+.ufs-color-native {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    cursor: pointer;
+    background: transparent;
+}
+.ufs-footer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #e2e8f0;
+}
+.ufs-btn-apply {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.ufs-btn-apply:hover {
+    filter: brightness(1.08);
+}
+.ufs-btn-unify {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid #0284c7;
+    background: #f0f9ff;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.ufs-btn-unify:hover {
+    background: #e0f2fe;
+}
+
+/* 스마트 붙여넣기 즉시 전환 & 일괄 통일 되돌리기 플로팅 바 */
+#pasteQuickActionBar {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 36000;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: min(560px, calc(100vw - 24px));
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    color: #f8fafc;
+    font-size: 12.5px;
+    box-sizing: border-box;
+    user-select: none;
+}
+#pasteQuickActionBar.visible {
+    display: flex;
+    animation: pasteBarSlideUp 0.18s ease-out;
+}
+body.focused-editor-active #pasteQuickActionBar {
+    bottom: 68px !important;
+}
+@keyframes pasteBarSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#pasteQuickActionBar .paste-bar-status {
+    font-weight: 700;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+#pasteQuickActionBar .paste-bar-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+#pasteQuickActionBar .paste-mode-chip {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+#pasteQuickActionBar .paste-mode-chip:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+#pasteQuickActionBar .paste-mode-chip.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+#pasteQuickActionBar .paste-mode-chip.undo-chip {
+    background: rgba(245, 158, 11, 0.24);
+    border-color: rgba(251, 191, 36, 0.7);
+    color: #fef3c7;
+}
+#pasteQuickActionBar .paste-bar-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 5px;
+    margin-left: auto;
+}
+#pasteQuickActionBar .paste-bar-close:hover {
+    color: #ffffff;
+}
+
+/* 메뉴 패널 Tab 1 표준 서식 & 일괄 통일 관리 섹션 */
+#typographyManagerSection {
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+#typographyManagerSection .typo-mgr-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#menuLiveFormatBadge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    margin-bottom: 7px;
+    line-height: 1.35;
+    word-break: break-word;
+}
+#menuLiveFormatBadge.is-foreign {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+#typographyManagerSection .typo-mgr-grid {
+    display: grid;
+    grid-template-columns: 1fr 66px;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+#typographyManagerSection select,
+#typographyManagerSection input[type="number"] {
+    width: 100%;
+    height: 32px;
+    padding: 3px 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    box-sizing: border-box;
+}
+#typographyManagerSection .typo-mgr-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 6px;
+}
+#typographyManagerSection .typo-mgr-btn {
+    padding: 6px 7px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+#typographyManagerSection .typo-mgr-btn.primary {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+}
+#typographyManagerSection .typo-mgr-btn.studio {
+    grid-column: 1 / -1;
+    background: #eef2ff;
+    border-color: #818cf8;
+    color: #3730a3;
+}
+#typographyManagerSection .typo-mgr-btn.full-width {
+    grid-column: 1 / -1;
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+/* 모바일 세로 모드 (<= 768px portrait & <= 600px) 완벽 반응형 최적화 */
+@media (max-width: 768px) and (orientation: portrait), (max-width: 600px) {
+    .text-format-toolbar {
+        max-width: calc(100vw - 16px) !important;
+        gap: 5px !important;
+        padding: 7px 8px !important;
+    }
+    .text-format-toolbar.interacting {
+        z-index: 100010 !important;
+    }
+    .text-format-toolbar .toolbar-font-trigger {
+        min-height: 36px !important;
+        max-width: 112px !important;
+        padding: 0 7px !important;
+        font-size: 11.5px !important;
+    }
+    .text-format-toolbar .toolbar-unify-btn {
+        min-height: 36px !important;
+        padding: 0 9px !important;
+        font-size: 11.5px !important;
+    }
+    .text-font-popover {
+        position: fixed !important;
+        left: 8px !important;
+        right: 8px !important;
+        top: auto !important;
+        bottom: calc(max(10px, env(safe-area-inset-bottom)) + 98px) !important;
+        width: auto !important;
+        max-width: calc(100vw - 16px) !important;
+        max-height: 54vh !important;
+        overflow-y: auto !important;
+        z-index: 100020 !important;
+    }
+    .typo-font-option-btn {
+        min-height: 38px !important;
+        font-size: 12.5px !important;
+    }
+    .typo-action-btn {
+        min-height: 40px !important;
+        font-size: 12px !important;
+    }
+    #normalLiveFormatBar {
+        left: 8px !important;
+        right: 8px !important;
+        bottom: max(10px, env(safe-area-inset-bottom)) !important;
+        max-width: calc(100vw - 16px) !important;
+        border-radius: 14px !important;
+        padding: 6px 8px !important;
+        justify-content: space-between !important;
+        z-index: 99980 !important;
+    }
+    #normalFormatInspectorChip {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        min-height: 38px !important;
+        font-size: 11.5px !important;
+        padding: 4px 8px !important;
+    }
+    #normalOpenStudioBtn,
+    #normalQuickUnifyBtn {
+        min-height: 38px !important;
+        padding: 5px 9px !important;
+        font-size: 11.5px !important;
+        flex-shrink: 0 !important;
+    }
+    #normalBarCloseBtn {
+        min-width: 30px !important;
+        min-height: 36px !important;
+        flex-shrink: 0 !important;
+    }
+    #unifiedFormatStudio,
+    body.focused-editor-active #unifiedFormatStudio {
+        position: fixed !important;
+        left: 8px !important;
+        right: 8px !important;
+        top: auto !important;
+        bottom: max(10px, env(safe-area-inset-bottom)) !important;
+        width: auto !important;
+        max-width: calc(100vw - 16px) !important;
+        max-height: 74vh !important;
+        overflow-y: auto !important;
+        border-radius: 16px !important;
+        z-index: 100040 !important;
+    }
+    .ufs-scope-btn,
+    .ufs-mini-pill,
+    .ufs-style-toggle,
+    .ufs-btn-apply,
+    .ufs-btn-unify {
+        min-height: 38px !important;
+    }
+    .ufs-swatch {
+        width: 28px !important;
+        height: 28px !important;
+    }
+    #focusedEditorHeader {
+        gap: 6px !important;
+        padding: 8px 10px !important;
+    }
+    #focusedEditorTitle {
+        margin-left: 50px !important;
+        font-size: 14px !important;
+    }
+    #focusedEditorHeader .focused-header-actions {
+        width: 100% !important;
+        order: 3;
+        margin-right: 0 !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 5px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    #focusedTypographyBar {
+        display: contents !important;
+    }
+    #focusedFormatInspectorChip {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 38px !important;
+        justify-content: flex-start !important;
+        font-size: 12px !important;
+    }
+    #focusedPasteModeBtn,
+    #focusedUnifyFormatBtn,
+    #focusedInsertImageBtn {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 40px !important;
+        justify-content: center !important;
+        font-size: 11.5px !important;
+        padding: 6px 4px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    #pasteQuickActionBar {
+        left: 8px !important;
+        right: 8px !important;
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        max-width: none !important;
+        padding: 10px 11px !important;
+        gap: 7px !important;
+        z-index: 100030 !important;
+    }
+    body.focused-editor-active #pasteQuickActionBar {
+        bottom: calc(max(12px, env(safe-area-inset-bottom)) + 112px) !important;
+    }
+    #pasteQuickActionBar .paste-mode-chip {
+        min-height: 36px !important;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+    }
+}
+/* END: 통합 타이포그래피·서식 인스펙터·부분/일괄 수정 스튜디오·스마트 붙여넣기 CSS */
+
 </style>
 </head>
 
@@ -6835,6 +8000,39 @@
                             <button id="insertUnorderedListBtn" title="글머리 기호 목록">●</button>
                             <button id="insertOrderedListBtn" title="번호 매기기 목록">1.</button>
                         </div>
+                        <div id="typographyManagerSection">
+                            <div class="typo-mgr-title">
+                                <span>🔤 서식 진단 · 부분/일괄 수정</span>
+                            </div>
+                            <div id="menuLiveFormatBadge">현재 커서: 맑은 고딕 · 16px (표준)</div>
+                            <div class="typo-mgr-grid">
+                                <select id="standardFontFamilySelect" title="문서 표준 글꼴">
+                                    <option value="default">맑은 고딕 (기본)</option>
+                                    <option value="nanum">나눔고딕</option>
+                                    <option value="pretendard">Pretendard / 고딕</option>
+                                    <option value="dotum">돋움</option>
+                                    <option value="gulim">굴림</option>
+                                    <option value="batang">바탕 (명조)</option>
+                                    <option value="mono">고정폭 (코드)</option>
+                                </select>
+                                <input type="number" id="standardFontSizeInput" min="10" max="40" value="16" title="표준 글자 크기(px)">
+                            </div>
+                            <select id="pasteModeSelect" title="외부 웹 복사 붙여넣기 방식" style="margin-bottom: 6px;">
+                                <option value="smart">붙여넣기: ✨ 스마트 서식 통일 (권장)</option>
+                                <option value="original">붙여넣기: 원본 웹 서식 유지</option>
+                                <option value="plain">붙여넣기: 순수 텍스트만</option>
+                            </select>
+                            <label class="checkbox-label" style="font-size:11px; display:flex; align-items:center; gap:5px; margin-bottom:4px;">
+                                <input type="checkbox" id="menuPreserveEmphasisCheck" checked>
+                                <span>통일 시 굵게·기울임·형광펜 강조 유지</span>
+                            </label>
+                            <div class="typo-mgr-actions">
+                                <button type="button" id="menuOpenFormatStudioBtn" class="typo-mgr-btn studio">🎨 기존 서식 상세 확인 · 부분/일괄 수정 열기</button>
+                                <button type="button" id="menuUnifySelectionBtn" class="typo-mgr-btn primary">✨ 선택 통일</button>
+                                <button type="button" id="menuUnifyCurrentBoxBtn" class="typo-mgr-btn">🧹 현재 칸 통일</button>
+                                <button type="button" id="menuUnifyDocumentBtn" class="typo-mgr-btn full-width">📑 문서 전체 본문 일괄 통일</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -7025,7 +8223,15 @@
                 <button type="button" id="focusedEditorMasterToggle" title="전체 헤더 숨기기 (-)">−</button>
                 <div id="focusedEditorHeader">
                     <span id="focusedEditorTitle">입력 내용 확대 편집</span>
-                    <div style="flex-grow: 1; display: flex; justify-content: flex-end; margin-right: 15px; gap: 8px;">
+                    <div class="focused-header-actions" style="flex-grow: 1; display: flex; justify-content: flex-end; align-items: center; margin-right: 12px; gap: 6px; flex-wrap: wrap;">
+                        <div id="focusedTypographyBar">
+                            <button type="button" id="focusedFormatInspectorChip" title="기존 서식 상세 확인 및 부분/일괄 수정 패널 열기">
+                                <span class="chip-dot"></span>
+                                <span class="chip-text" id="focusedFormatChipText">맑은 고딕 · 16px · 표준</span>
+                            </button>
+                            <button type="button" id="focusedPasteModeBtn" class="mode-smart" title="외부 웹 붙여넣기 모드 전환 (스마트통일 / 원본유지 / 순수텍스트)">📋 스마트통일</button>
+                            <button type="button" id="focusedUnifyFormatBtn" title="선택 영역 또는 전체 내용을 문서 표준 서식으로 일괄 통일">✨ 서식 통일</button>
+                        </div>
                         <input type="file" id="focusedImageFileInput" accept="image/*" multiple style="display: none;">
                         <button type="button" id="focusedInsertImageBtn" class="zoom-tool-btn" style="background-color: #f8f9fa; border: 1px solid #ddd; padding: 5px 10px;">🖼️ 이미지 삽입</button>
                     </div>
@@ -7203,6 +8409,11 @@
 
         <!-- START: 텍스트 서식 플로팅 툴바 HTML 구조 -->
         <div id="textFormatToolbar" class="text-format-toolbar" style="display: none;">
+            <button type="button" id="floatFontFamilyBtn" class="toolbar-font-trigger" title="현재 글꼴 확인·변경 및 서식 진단">
+                <span class="font-trigger-label" id="floatFontFamilyLabel">맑은 고딕</span>
+                <span class="font-trigger-caret">▾</span>
+            </button>
+            <div class="toolbar-divider"></div>
             <button id="floatBtnBold" class="toolbar-btn" data-command="bold" title="굵게"><b>B</b></button>
             <button id="floatBtnItalic" class="toolbar-btn" data-command="italic" title="기울임"><i>I</i></button>
             <button id="floatBtnUnderline" class="toolbar-btn" data-command="underline" title="밑줄"><u>U</u></button>
@@ -7231,6 +8442,8 @@
             <button type="button" id="floatBtnUnlink" class="toolbar-btn" title="링크 삭제" aria-label="링크 삭제">
                 <span class="toolbar-btn-icon" style="position: relative; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1;">🔗<span style="position: absolute; color: #ef4444; font-size: 12px; font-weight: 900; bottom: -2px; right: -3px; line-height: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);">✕</span></span>
             </button>
+            <div class="toolbar-divider"></div>
+            <button type="button" id="floatBtnUnifyFormat" class="toolbar-btn toolbar-unify-btn" title="선택 영역의 제각각인 폰트·크기·외부 서식을 문서 표준으로 즉시 통일">✨ 통일</button>
 
             <!-- START: 색상 옵션 선택 팝오버 창 -->
             <div id="textColorPickerPopover" class="text-color-popover" style="display: none;">
@@ -7266,8 +8479,171 @@
                 </div>
             </div>
             <!-- END: 링크 삽입/수정 팝오버 창 -->
+
+            <!-- START: 글꼴 변경 · 서식 진단 · 일괄 통일 팝오버 창 -->
+            <div id="textFontFormatPopover" class="text-font-popover" style="display: none;">
+                <div class="font-popover-header">
+                    <span class="font-popover-title">🔤 글꼴 · 서식 진단 및 통일</span>
+                    <button type="button" class="font-popover-close-btn" id="fontPopoverCloseBtn" title="닫기">✕</button>
+                </div>
+                <div class="typo-diag-card" id="floatTypoDiagCard">
+                    <div class="typo-diag-top">
+                        <span style="font-weight:700; color:#e2e8f0;">선택 영역 실시간 서식</span>
+                        <span class="typo-diag-status" id="floatTypoDiagStatus">✅ 표준 일치</span>
+                    </div>
+                    <div class="typo-diag-row"><strong>글꼴</strong> <span id="floatTypoDiagFonts">맑은 고딕</span></div>
+                    <div class="typo-diag-row"><strong>크기</strong> <span id="floatTypoDiagSizes">16px</span></div>
+                    <div class="typo-diag-tags" id="floatTypoDiagTags"></div>
+                </div>
+                <div class="typo-font-grid" id="floatFontPresetGrid"></div>
+                <div class="typo-unify-options">
+                    <label class="typo-preserve-label">
+                        <input type="checkbox" id="floatPreserveEmphasisCheck" checked>
+                        <span>통일 시 굵게·기울임·형광펜 강조 서식 유지</span>
+                    </label>
+                    <div class="typo-unify-btn-row">
+                        <button type="button" id="floatPopoverUnifySelBtn" class="typo-action-btn primary">✨ 선택 영역 통일</button>
+                        <button type="button" id="floatPopoverUnifyBoxBtn" class="typo-action-btn secondary">🧹 현재 칸 전체 통일</button>
+                        <button type="button" id="floatPopoverOpenStudioBtn" class="typo-action-btn studio-open">🎨 상세 서식 확인 · 부분/일괄 수정 열기</button>
+                    </div>
+                </div>
+            </div>
+            <!-- END: 글꼴 변경 · 서식 진단 · 일괄 통일 팝오버 창 -->
         </div>
         <!-- END: 텍스트 서식 플로팅 툴바 HTML 구조 -->
+
+        <!-- START: 일반 화면 전용 실시간 서식 바 (확대 편집창과 동일한 서식 확인·수정 경험) -->
+        <div id="normalLiveFormatBar" role="region" aria-label="일반 화면 실시간 서식 확인 및 수정">
+            <button type="button" id="normalFormatInspectorChip" title="현재 기존 글꼴·크기·색상 상세 확인 및 수정 패널 열기">
+                <span class="chip-dot"></span>
+                <span class="chip-text" id="normalFormatChipText">맑은 고딕 · 16px · 표준</span>
+            </button>
+            <button type="button" id="normalOpenStudioBtn" title="기존 서식 상세 확인 및 부분/일괄 수정">✏️ 서식수정</button>
+            <button type="button" id="normalQuickUnifyBtn" title="선택 영역 또는 현재 입력창 전체 서식 통일">✨ 통일</button>
+            <button type="button" id="normalBarCloseBtn" title="서식 바 숨기기">✕</button>
+        </div>
+        <!-- END: 일반 화면 전용 실시간 서식 바 -->
+
+        <!-- START: 일반 화면 & 확대 편집창 공용 통합 서식 진단 · 부분/일괄 수정 스튜디오 -->
+        <div id="unifiedFormatStudio" role="dialog" aria-label="기존 서식 확인 및 부분·일괄 수정" aria-hidden="true">
+            <div class="ufs-header">
+                <span class="ufs-title">
+                    <span>🎨 서식 확인 · 부분/일괄 수정</span>
+                    <span class="ufs-context-pill" id="ufsContextBadge">일반 화면</span>
+                </span>
+                <button type="button" class="ufs-close-btn" id="ufsCloseBtn" title="닫기">✕</button>
+            </div>
+
+            <div class="ufs-section-label">
+                <span>🔍 기존 서식 실시간 확인</span>
+                <span id="ufsSelectionHint" style="font-weight:600; color:#64748b;">커서 기준</span>
+            </div>
+            <div class="ufs-diag-box" id="ufsDiagBox">
+                <div class="ufs-diag-row"><strong>상태</strong> <span id="ufsDiagStatus">✅ 문서 표준 서식 일치</span></div>
+                <div class="ufs-diag-row"><strong>글꼴</strong> <span id="ufsDiagFonts">맑은 고딕</span></div>
+                <div class="ufs-diag-row"><strong>크기</strong> <span id="ufsDiagSizes">16px</span></div>
+                <div class="ufs-diag-row"><strong>스타일</strong> <span id="ufsDiagStyles">일반 텍스트 · 줄간격 1.6</span></div>
+                <div class="ufs-diag-row"><strong>색상</strong> <span id="ufsDiagColors">글자 #2B2B2B · 배경 없음</span></div>
+                <div class="ufs-inventory-list" id="ufsInventoryList" title="현재 입력창 내 사용 중인 기존 서식 목록 (클릭 시 아래 수정 입력란에 스포이드 복사)"></div>
+            </div>
+
+            <div class="ufs-section-label">
+                <span>🎯 수정 적용 범위 (부분 / 일괄)</span>
+            </div>
+            <div class="ufs-scope-bar" id="ufsScopeBar">
+                <button type="button" class="ufs-scope-btn" data-scope="selection">선택 영역 (부분)</button>
+                <button type="button" class="ufs-scope-btn active" data-scope="container">현재 칸 전체</button>
+                <button type="button" class="ufs-scope-btn" data-scope="document">문서 전체 (일괄)</button>
+            </div>
+
+            <div class="ufs-section-label">
+                <span>✏️ 글꼴 · 크기 · 스타일 수정</span>
+                <button type="button" id="ufsResetFormBtn" style="background:none; border:none; color:#0284c7; font-size:11px; font-weight:700; cursor:pointer; padding:0;">↺ 변경값 초기화</button>
+            </div>
+            <div class="ufs-edit-grid">
+                <select id="ufsFontSelect" class="ufs-select" title="변경할 글꼴 선택">
+                    <option value="">글꼴: 유지 (변경 안 함)</option>
+                    <option value="default">맑은 고딕 (문서 기본)</option>
+                    <option value="nanum">나눔고딕</option>
+                    <option value="pretendard">Pretendard / 고딕</option>
+                    <option value="dotum">돋움</option>
+                    <option value="gulim">굴림</option>
+                    <option value="batang">바탕 (명조)</option>
+                    <option value="mono">고정폭 (코드)</option>
+                </select>
+                <input type="number" id="ufsSizeInput" class="ufs-num-input" min="10" max="60" placeholder="크기(유지)" title="변경할 글자 크기(px), 비우면 기존 크기 유지">
+            </div>
+
+            <div class="ufs-size-row" id="ufsSizePresets">
+                <span style="font-size:11px; font-weight:700; color:#64748b; margin-right:2px;">크기</span>
+                <button type="button" class="ufs-mini-pill" data-size="13">13</button>
+                <button type="button" class="ufs-mini-pill" data-size="14">14</button>
+                <button type="button" class="ufs-mini-pill" data-size="16">16</button>
+                <button type="button" class="ufs-mini-pill" data-size="18">18</button>
+                <button type="button" class="ufs-mini-pill" data-size="20">20</button>
+                <button type="button" class="ufs-mini-pill" data-size="24">24</button>
+                <span style="font-size:11px; font-weight:700; color:#64748b; margin-left:6px;">줄간</span>
+                <select id="ufsLineHeightSelect" class="ufs-select" style="width:68px; height:28px; padding:2px 4px; font-size:11.5px;" title="줄 간격 변경">
+                    <option value="">유지</option>
+                    <option value="1.4">1.4</option>
+                    <option value="1.6">1.6</option>
+                    <option value="1.8">1.8</option>
+                    <option value="2.0">2.0</option>
+                </select>
+            </div>
+
+            <div class="ufs-style-row">
+                <button type="button" class="ufs-style-toggle" id="ufsToggleBold" data-style-key="bold" title="굵게 적용/해제"><b>B</b></button>
+                <button type="button" class="ufs-style-toggle" id="ufsToggleItalic" data-style-key="italic" title="기울임 적용/해제"><i>I</i></button>
+                <button type="button" class="ufs-style-toggle" id="ufsToggleUnderline" data-style-key="underline" title="밑줄 적용/해제"><u>U</u></button>
+                <button type="button" class="ufs-style-toggle" id="ufsToggleStrike" data-style-key="strike" title="취소선 적용/해제"><s>S</s></button>
+                <button type="button" class="ufs-style-toggle clear-btn" id="ufsClearEmphasisBtn" title="굵게·기울임·밑줄·취소선 일괄 해제">✕ 강조해제</button>
+            </div>
+
+            <div class="ufs-swatch-row" id="ufsTextColorSwatches">
+                <span class="ufs-swatch-label">글자색</span>
+                <button type="button" class="ufs-swatch" data-color="" title="글자색 유지" style="background:#f8fafc; color:#64748b;">–</button>
+                <button type="button" class="ufs-swatch" data-color="#2b2b2b" title="기본 검정" style="background:#2b2b2b;"></button>
+                <button type="button" class="ufs-swatch" data-color="#475569" title="진회색" style="background:#475569;"></button>
+                <button type="button" class="ufs-swatch" data-color="#dc2626" title="빨강" style="background:#dc2626;"></button>
+                <button type="button" class="ufs-swatch" data-color="#ea580c" title="주황" style="background:#ea580c;"></button>
+                <button type="button" class="ufs-swatch" data-color="#059669" title="초록" style="background:#059669;"></button>
+                <button type="button" class="ufs-swatch" data-color="#2563eb" title="파랑" style="background:#2563eb;"></button>
+                <button type="button" class="ufs-swatch" data-color="#7c3aed" title="보라" style="background:#7c3aed;"></button>
+                <input type="color" id="ufsCustomTextColor" class="ufs-color-native" value="#2b2b2b" title="직접 글자색 선택">
+            </div>
+
+            <div class="ufs-swatch-row" id="ufsBgColorSwatches">
+                <span class="ufs-swatch-label">형광펜</span>
+                <button type="button" class="ufs-swatch" data-bg="" title="배경색 유지" style="background:#f8fafc; color:#64748b;">–</button>
+                <button type="button" class="ufs-swatch" data-bg="transparent" title="형광펜 제거 (투명)" style="background:#ffffff; color:#dc2626; font-weight:800;">✕</button>
+                <button type="button" class="ufs-swatch" data-bg="#fef08a" title="노랑" style="background:#fef08a;"></button>
+                <button type="button" class="ufs-swatch" data-bg="#bbf7d0" title="초록" style="background:#bbf7d0;"></button>
+                <button type="button" class="ufs-swatch" data-bg="#bfdbfe" title="파랑" style="background:#bfdbfe;"></button>
+                <button type="button" class="ufs-swatch" data-bg="#fbcfe8" title="분홍" style="background:#fbcfe8;"></button>
+                <button type="button" class="ufs-swatch" data-bg="#fed7aa" title="주황" style="background:#fed7aa;"></button>
+                <input type="color" id="ufsCustomBgColor" class="ufs-color-native" value="#fef08a" title="직접 형광펜 색 선택">
+            </div>
+
+            <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#334155; cursor:pointer; margin-top:4px;">
+                <input type="checkbox" id="ufsPreserveEmphasisCheck" checked>
+                <span>표준 통일 시 기존 굵게·기울임·형광펜 강조 서식 유지</span>
+            </label>
+
+            <div class="ufs-footer-actions">
+                <button type="button" id="ufsApplyEditBtn" class="ufs-btn-apply">✅ 범위 서식 수정 적용</button>
+                <button type="button" id="ufsUnifyScopeBtn" class="ufs-btn-unify">✨ 표준 서식 통일</button>
+            </div>
+        </div>
+        <!-- END: 일반 화면 & 확대 편집창 공용 통합 서식 진단 · 부분/일괄 수정 스튜디오 -->
+
+        <!-- START: 스마트 붙여넣기 즉시 전환 & 일괄 통일 되돌리기 플로팅 바 -->
+        <div id="pasteQuickActionBar" role="status" aria-live="polite">
+            <span class="paste-bar-status" id="pasteQuickStatusText">✨ 서식 통일됨</span>
+            <div class="paste-bar-btns" id="pasteQuickActionBtns"></div>
+            <button type="button" class="paste-bar-close" id="pasteQuickCloseBtn" title="닫기">✕</button>
+        </div>
+        <!-- END: 스마트 붙여넣기 즉시 전환 & 일괄 통일 되돌리기 플로팅 바 -->
     </div>
 
     <!-- START: 이미지 편집 고도화 UI (Crop) -->
@@ -7520,11 +8896,40 @@
                         }
                     });
 
-                    // 링크 팝오버 숨김 및 입력창 초기화 (N차 저장 무결성 보증)
+                    // 링크/폰트 팝오버, 통합 서식 스튜디오 및 스마트 붙여넣기 바 숨김/초기화 (N차 저장 무결성 보증)
                     const clonedLinkPopover = getById('textLinkPopover');
                     if (clonedLinkPopover) clonedLinkPopover.style.display = 'none';
                     const clonedLinkInput = getById('linkPopoverUrlInput');
                     if (clonedLinkInput) clonedLinkInput.value = '';
+                    const clonedFontPopover = getById('textFontFormatPopover');
+                    if (clonedFontPopover) clonedFontPopover.style.display = 'none';
+                    const clonedNormalBar = getById('normalLiveFormatBar');
+                    if (clonedNormalBar) {
+                        clonedNormalBar.classList.remove('visible');
+                        clonedNormalBar.style.display = 'none';
+                    }
+                    const clonedStudio = getById('unifiedFormatStudio');
+                    if (clonedStudio) {
+                        clonedStudio.classList.remove('open');
+                        clonedStudio.style.display = 'none';
+                        clonedStudio.setAttribute('aria-hidden', 'true');
+                    }
+                    const clonedPasteBar = getById('pasteQuickActionBar');
+                    if (clonedPasteBar) {
+                        clonedPasteBar.classList.remove('visible');
+                        clonedPasteBar.style.display = 'none';
+                    }
+                    try {
+                        const walker = clonedDoc.createTreeWalker(clonedDoc.body || clonedDoc, NodeFilter.SHOW_COMMENT, null);
+                        const commentsToRemove = [];
+                        let cNode;
+                        while ((cNode = walker.nextNode())) {
+                            if (cNode.nodeValue && (cNode.nodeValue.startsWith('paste-start:') || cNode.nodeValue.startsWith('paste-end:'))) {
+                                commentsToRemove.push(cNode);
+                            }
+                        }
+                        commentsToRemove.forEach(c => c.parentNode && c.parentNode.removeChild(c));
+                    } catch (ce) {}
 
                     // 확대 편집 버튼 숨김 및 위치 스타일 초기화 (N차 저장 무결성 보증)
                     const clonedFocusedEditorBtn = getById('openFocusedEditorBtn');
@@ -9205,6 +10610,7 @@
             clone.querySelectorAll(
                 '.item-controls, .insert-area-toggle-btn, .box-toggle-btn, .resize-handle-img, ' +
                 '.text-format-toolbar, #textFormatToolbar, .mini-toolbar, #miniToolbar, ' +
+                '.text-font-popover, #textFontFormatPopover, #normalLiveFormatBar, #unifiedFormatStudio, #pasteQuickActionBar, ' +
                 '.zoom-editor-toolbar, [id="zoomEditorToolbar"], [id="imageZoomOverlay"], [id="selectionZoomOverlay"]'
             ).forEach(element => element.remove());
             return clone;
@@ -9259,6 +10665,11 @@ function hideTextFormatToolbar() {
             if (linkPopover) {
                 linkPopover.style.display = 'none';
             }
+            const fontPopover = document.getElementById('textFontFormatPopover');
+            if (fontPopover) {
+                fontPopover.style.display = 'none';
+            }
+            document.getElementById('floatFontFamilyBtn')?.classList.remove('active');
             if (typeof activeColorMode !== 'undefined') {
                 activeColorMode = null;
             }
@@ -9311,7 +10722,8 @@ function hideTextFormatToolbar() {
         window.syncFloatingTextToolbarVisibility = syncFloatingTextToolbarVisibility;
             const toolbar = document.getElementById('textFormatToolbar');
             const popover = document.getElementById('textColorPickerPopover');
-            const isPopoverOpen = popover && popover.style.display !== 'none';
+            const fontPopover = document.getElementById('textFontFormatPopover');
+            const isPopoverOpen = (popover && popover.style.display !== 'none') || (fontPopover && fontPopover.style.display !== 'none');
 
             if (toolbar && (toolbar.contains(document.activeElement) || toolbar.classList.contains('interacting') || isPopoverOpen)) {
                 return;
@@ -9401,6 +10813,9 @@ function hideTextFormatToolbar() {
                 if (backColorBar && backColor) {
                     backColorBar.style.backgroundColor = (backColor === '#000000' && style.backgroundColor === 'transparent') ? '#fef08a' : backColor;
                 }
+            }
+            if (window.TypographyUnifyEngine && typeof window.TypographyUnifyEngine.syncFloatingToolbarUi === 'function') {
+                window.TypographyUnifyEngine.syncFloatingToolbarUi();
             }
         }
         // END: 텍스트 서식 플로팅 툴바 제어 함수
@@ -11524,7 +12939,45 @@ function hideTextFormatToolbar() {
             const isFocusedActive = focusedEditor && focusedEditor.classList.contains('active');
             const targetEditor = isFocusedActive ? document.getElementById('focusedEditorSurface') : contentArea;
 
-            if (styleProperty === 'fontSize') {
+            if (styleProperty === 'fontFamily') {
+                document.execCommand('styleWithCSS', false, false);
+                document.execCommand('fontName', false, '__TYPO_FONT_MARKER__');
+                if (targetEditor) {
+                    const fontTags = targetEditor.querySelectorAll('font[face="__TYPO_FONT_MARKER__"]');
+                    fontTags.forEach(fontEl => {
+                        fontEl.querySelectorAll('span, font').forEach(s => {
+                            s.style.fontFamily = '';
+                            if (s.tagName === 'FONT') s.removeAttribute('face');
+                            if (s.tagName === 'SPAN' && (!s.getAttribute('style') || s.style.cssText.trim() === '') && (!s.className || s.className.trim() === '')) {
+                                const pNode = s.parentNode;
+                                while (s.firstChild) pNode.insertBefore(s.firstChild, s);
+                                s.remove();
+                            }
+                        });
+                        fontEl.removeAttribute('face');
+                        const span = document.createElement('span');
+                        if (styleValue && styleValue !== 'inherit') {
+                            span.style.fontFamily = styleValue;
+                        }
+                        while (fontEl.firstChild) {
+                            span.appendChild(fontEl.firstChild);
+                        }
+                        fontEl.parentNode.replaceChild(span, fontEl);
+                        span.classList.add('temp-font-family-replacement');
+                    });
+
+                    const newSpans = targetEditor.querySelectorAll('span.temp-font-family-replacement');
+                    if (newSpans.length > 0) {
+                        const newRange = document.createRange();
+                        newRange.setStart(newSpans[0], 0);
+                        const lastSpan = newSpans[newSpans.length - 1];
+                        newRange.setEnd(lastSpan, lastSpan.childNodes.length);
+                        selection.removeAllRanges();
+                        selection.addRange(newRange);
+                        newSpans.forEach(s => s.classList.remove('temp-font-family-replacement'));
+                    }
+                }
+            } else if (styleProperty === 'fontSize') {
                 // fontSize 변경 시 execCommand('fontSize', false, '7')을 실행하여 영역을 확보한 뒤 span으로 치환
                 // CSS 스타일 인라인화를 끄고 font 태그 강제 생성을 하도록 styleWithCSS를 임시로 비활성화합니다.
                 document.execCommand('styleWithCSS', false, false);
@@ -11906,7 +13359,10 @@ function hideTextFormatToolbar() {
                 weeksForComparison: weeksForComparison,
                 isCompareModeActive: isCompareModeActive,
                 panelState: panelState, // 패널 상태 저장
-                columnShutterState: ColumnShutterFeature.getState()
+                columnShutterState: ColumnShutterFeature.getState(),
+                typographySettings: (window.TypographyUnifyEngine && typeof window.TypographyUnifyEngine.getSettings === 'function')
+                    ? window.TypographyUnifyEngine.getSettings()
+                    : null
             };
 
             const clonedDoc = document.cloneNode(true);
@@ -13282,7 +14738,7 @@ function hideTextFormatToolbar() {
             document.addEventListener('selectionchange', handleSelectionChangeForToolbar);
             document.addEventListener('pointerdown', (event) => {
                 const toolbar = document.getElementById('textFormatToolbar');
-                if (toolbar && (toolbar.contains(event.target) || Boolean(event.target.closest && event.target.closest('#textFormatToolbar, .text-format-toolbar, .text-color-popover, .text-link-popover')))) return;
+                if (toolbar && (toolbar.contains(event.target) || Boolean(event.target.closest && event.target.closest('#textFormatToolbar, .text-format-toolbar, .text-color-popover, .text-link-popover, .text-font-popover, #textFontFormatPopover, #unifiedFormatStudio, #normalLiveFormatBar, #pasteQuickActionBar')))) return;
                 const activeSurface = getActiveEditingSurface();
                 if (!activeSurface || !activeSurface.contains(event.target)) {
                     hideFloatingTextTools();
@@ -13290,6 +14746,11 @@ function hideTextFormatToolbar() {
                     const popover = document.getElementById('textColorPickerPopover');
                     if (popover && popover.style.display !== 'none') {
                         closeColorPickerPopover();
+                    }
+                    const fontPop = document.getElementById('textFontFormatPopover');
+                    if (fontPop && fontPop.style.display !== 'none') {
+                        fontPop.style.display = 'none';
+                        document.getElementById('floatFontFamilyBtn')?.classList.remove('active');
                     }
                 }
             }, true);
@@ -13327,7 +14788,12 @@ function hideTextFormatToolbar() {
             });
             document.addEventListener('mouseup', () => {
                 const popover = document.getElementById('textColorPickerPopover');
-                if (!popover || popover.style.display === 'none') {
+                const fontPop = document.getElementById('textFontFormatPopover');
+                const linkPop = document.getElementById('textLinkPopover');
+                const anyPopOpen = (popover && popover.style.display !== 'none') ||
+                    (fontPop && fontPop.style.display !== 'none') ||
+                    (linkPop && linkPop.style.display !== 'none');
+                if (!anyPopOpen) {
                     floatToolbar.classList.remove('interacting');
                 }
             });
@@ -15656,17 +17122,25 @@ function hideTextFormatToolbar() {
                 // 스크립트, 스타일, 불필요 컨트롤 요소 정제
                 doc.querySelectorAll('script, style, meta, link, title, .item-controls, .image-crop-overlay, .crop-dim-overlay').forEach(el => el.remove());
 
+                // [보안/무결성 보증] 위험 이벤트 속성 및 javascript: URI 선제 정화
+                doc.body.querySelectorAll('*').forEach(el => {
+                    Array.from(el.attributes).forEach(attr => {
+                        const aname = attr.name.toLowerCase();
+                        const aval = (attr.value || '').trim().toLowerCase();
+                        if (aname.startsWith('on') || ((aname === 'href' || aname === 'src') && aval.startsWith('javascript:'))) {
+                            el.removeAttribute(attr.name);
+                        }
+                    });
+                });
+
                 // [무결성 보증] 붙여넣은 텍스트의 불필요한 흰색/투명 인라인 배경색 제거하여 원본/확대 화면 테마 색상 유지
                 sanitizeWhiteBackgroundSpans(doc.body);
 
-                // 붙여넣을 모든 이미지 검사 및 래퍼/핸들/스타일 무결성 정규화
                 const docImgs = doc.querySelectorAll('img');
                 let fileIdx = 0;
                 docImgs.forEach(img => {
-                    // [핵심] 로컬 file:/// 경로이거나 빈 src이고 클립보드에 바이너리가 있는 경우 바이너리로 치환
                     const src = img.getAttribute('src') || '';
                     if ((!src || src.startsWith('file:') || src.startsWith('blob:')) && fileIdx < imageFiles.length) {
-                        // 바이너리 파일이 있으면 동기/비동기 교체 대상
                         try {
                             const reader = new FileReader();
                             reader.readAsDataURL(imageFiles[fileIdx++]);
@@ -15686,7 +17160,6 @@ function hideTextFormatToolbar() {
                     wrapper.dataset.imageId = 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
                     wrapper.setAttribute('contenteditable', 'false');
 
-                    // 4개 코너 리사이즈 핸들 부착
                     wrapper.querySelectorAll('.resize-handle-img').forEach(h => h.remove());
                     ['rh-top-left', 'rh-top-right', 'rh-bottom-left', 'rh-bottom-right'].forEach(cls => {
                         const h = doc.createElement('div');
@@ -15694,7 +17167,6 @@ function hideTextFormatToolbar() {
                         wrapper.appendChild(h);
                     });
 
-                    // [무결성 보증] 높이 붕괴 방지 및 유연한 너비 설정
                     wrapper.style.height = 'auto';
                     wrapper.style.overflow = 'visible';
                     const curW = parseFloat(wrapper.style.width || wrapper.dataset.customWidth || 0);
@@ -15713,6 +17185,17 @@ function hideTextFormatToolbar() {
                     img.removeAttribute('height');
                 });
 
+                const rawSanitizedHtml = doc.body.innerHTML;
+                const typoEngine = window.TypographyUnifyEngine;
+                const activePasteMode = typoEngine ? typoEngine.getSettings().pasteMode : 'smart';
+                let smartUnifiedHtml = rawSanitizedHtml;
+                if (typoEngine && typeof typoEngine.normalizeHtmlString === 'function') {
+                    smartUnifiedHtml = typoEngine.normalizeHtmlString(rawSanitizedHtml, {
+                        preserveEmphasis: typoEngine.getSettings().preserveEmphasis,
+                        isExternalPaste: true
+                    });
+                }
+
                 let selection = window.getSelection();
                 let range = null;
                 if (selection && selection.rangeCount > 0 && targetContainer.contains(selection.anchorNode)) {
@@ -15724,24 +17207,37 @@ function hideTextFormatToolbar() {
                 }
                 range.deleteContents();
 
-                const fragment = document.createDocumentFragment();
-                const childNodes = Array.from(doc.body.childNodes);
+                const batchId = 'pb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                const startMarker = document.createComment('paste-start:' + batchId);
+                const endMarker = document.createComment('paste-end:' + batchId);
 
-                if (childNodes.length > 0) {
-                    let lastNode = null;
-                    childNodes.forEach(node => {
-                        lastNode = fragment.appendChild(node);
-                    });
-                    range.insertNode(fragment);
-                    if (lastNode && selection) {
-                        range.setStartAfter(lastNode);
-                        range.collapse(true);
-                        selection.removeAllRanges();
-                        selection.addRange(range);
+                const insertFrag = document.createDocumentFragment();
+                insertFrag.appendChild(startMarker);
+
+                if (activePasteMode === 'plain') {
+                    const plainFrag = typoEngine
+                        ? typoEngine.buildPlainTextFragment(textData || doc.body.textContent || '')
+                        : document.createTextNode(textData || doc.body.textContent || '');
+                    insertFrag.appendChild(plainFrag);
+                } else {
+                    const renderHtml = (activePasteMode === 'original') ? rawSanitizedHtml : smartUnifiedHtml;
+                    const tempHost = document.createElement('div');
+                    tempHost.innerHTML = renderHtml;
+                    while (tempHost.firstChild) {
+                        insertFrag.appendChild(tempHost.firstChild);
                     }
                 }
+                insertFrag.appendChild(endMarker);
 
-                // 붙여넣어진 모든 이미지 자동 래핑 및 핸들/드래그 무결성 동기 및 비동기 즉시 보장
+                range.insertNode(insertFrag);
+                if (selection) {
+                    const afterRange = document.createRange();
+                    afterRange.setStartAfter(endMarker);
+                    afterRange.collapse(true);
+                    selection.removeAllRanges();
+                    selection.addRange(afterRange);
+                }
+
                 processPastedImages(targetContainer);
                 sanitizeWhiteBackgroundSpans(targetContainer);
                 requestAnimationFrame(() => {
@@ -15749,7 +17245,19 @@ function hideTextFormatToolbar() {
                     sanitizeWhiteBackgroundSpans(targetContainer);
                 });
 
-                if (typeof showMessage === 'function') showMessage('클립보드 내용이 성공적으로 붙여넣어졌습니다.', 'success');
+                if (typoEngine && typeof typoEngine.registerPasteSession === 'function') {
+                    typoEngine.registerPasteSession({
+                        batchId,
+                        targetContainer,
+                        rawHtml: rawSanitizedHtml,
+                        smartHtml: smartUnifiedHtml,
+                        plainText: textData || doc.body.textContent || '',
+                        currentMode: activePasteMode
+                    });
+                    typoEngine.refreshAllInspectorViews();
+                } else if (typeof showMessage === 'function') {
+                    showMessage('클립보드 내용이 성공적으로 붙여넣어졌습니다.', 'success');
+                }
                 return;
             }
 
@@ -16623,9 +18131,20 @@ function ensureImageWrapperStructure(wrapper) {
 
         function cleanEditableCloneForFocusedEditor(container) {
             if (!container) return;
-            container.querySelectorAll('.item-controls, .insert-area-toggle-btn, .resize-handle-img, .text-format-toolbar, #textFormatToolbar, .mini-toolbar, #miniToolbar, .item-controls-owner, .zoom-editor-toolbar, #zoomEditorToolbar, #imageZoomOverlay, #selectionZoomOverlay').forEach(el => el.remove());
+            container.querySelectorAll('.item-controls, .insert-area-toggle-btn, .add-sub-insert-area-btn, .resize-handle-img, .text-format-toolbar, #textFormatToolbar, .mini-toolbar, #miniToolbar, .text-font-popover, #textFontFormatPopover, #normalLiveFormatBar, #unifiedFormatStudio, #pasteQuickActionBar, .item-controls-owner, .zoom-editor-toolbar, #zoomEditorToolbar, #imageZoomOverlay, #selectionZoomOverlay').forEach(el => el.remove());
             container.querySelectorAll('[data-draggable-initialized]').forEach(el => el.removeAttribute('data-draggable-initialized'));
             container.querySelectorAll('script').forEach(el => el.remove());
+            try {
+                const walker = document.createTreeWalker(container, NodeFilter.SHOW_COMMENT, null);
+                const toRemove = [];
+                let cn;
+                while ((cn = walker.nextNode())) {
+                    if (cn.nodeValue && (cn.nodeValue.startsWith('paste-start:') || cn.nodeValue.startsWith('paste-end:'))) {
+                        toRemove.push(cn);
+                    }
+                }
+                toRemove.forEach(c => c.parentNode && c.parentNode.removeChild(c));
+            } catch (e) {}
         }
 
         const FocusedEditorHeaderToggleFeature = (() => {
@@ -16804,6 +18323,9 @@ function ensureImageWrapperStructure(wrapper) {
                 const selection = window.getSelection();
                 selection.removeAllRanges();
                 selection.addRange(range);
+                if (window.TypographyUnifyEngine && typeof window.TypographyUnifyEngine.onFocusedEditorOpen === 'function') {
+                    window.TypographyUnifyEngine.onFocusedEditorOpen();
+                }
             }, 0);
         }
 
@@ -16871,6 +18393,9 @@ function ensureImageWrapperStructure(wrapper) {
                 showFocusedEditorButton(focusedEditorTarget);
             }
             hideTextFormatToolbar();
+            if (window.TypographyUnifyEngine && typeof window.TypographyUnifyEngine.onFocusedEditorClose === 'function') {
+                window.TypographyUnifyEngine.onFocusedEditorClose();
+            }
             restoreAllItemControlsToOwners();
         }
 
@@ -19691,7 +21216,1859 @@ function ensureImageWrapperStructure(wrapper) {
                 });
             }
 
+
+        // =========================================================================
+        // START: 통합 타이포그래피·기존 서식 확인·부분/일괄 수정·스마트 붙여넣기 엔진
+        // =========================================================================
+        const TypographyUnifyEngine = (() => {
+            const STORAGE_KEY = 'weeklyMeetingTypographySettings_v1';
+
+            const FONT_PRESETS = [
+                { key: 'default', label: '맑은 고딕 (기본)', shortLabel: '맑은 고딕', css: "'맑은 고딕', 'Malgun Gothic', sans-serif", aliases: ['맑은 고딕', 'malgun gothic', 'malgungothic', 'sans-serif'] },
+                { key: 'nanum', label: '나눔고딕', shortLabel: '나눔고딕', css: "'Nanum Gothic', '나눔고딕', '맑은 고딕', sans-serif", aliases: ['nanum gothic', '나눔고딕', 'nanumgothic'] },
+                { key: 'pretendard', label: 'Pretendard / 고딕', shortLabel: 'Pretendard', css: "'Pretendard', 'Apple SD Gothic Neo', '맑은 고딕', sans-serif", aliases: ['pretendard', 'apple sd gothic neo'] },
+                { key: 'dotum', label: '돋움', shortLabel: '돋움', css: "'Dotum', '돋움', sans-serif", aliases: ['dotum', '돋움'] },
+                { key: 'gulim', label: '굴림', shortLabel: '굴림', css: "'Gulim', '굴림', sans-serif", aliases: ['gulim', '굴림'] },
+                { key: 'batang', label: '바탕 (명조)', shortLabel: '바탕', css: "'Batang', '바탕', serif", aliases: ['batang', '바탕', 'batangche'] },
+                { key: 'mono', label: '고정폭 (코드)', shortLabel: '고정폭', css: "'Consolas', 'D2Coding', monospace", aliases: ['consolas', 'd2coding', 'monospace', 'courier new'] }
+            ];
+
+            const PROTECTED_SELECTOR = '.resizable-image-wrapper, .item-controls, .status-tag, .add-sub-insert-area-btn, .insert-area-toggle-btn, .box-toggle-btn, .resize-handle-img, .image-annotation-text, button, input, select, textarea';
+            const CONTAINER_PRESERVE_SELECTOR = '.insert-area, .box, .templated-insert-area, #focusedEditorSurface, #content, .section-block, .item-group, .column';
+            const NORMAL_EDITABLE_SELECTOR = '.insert-area[contenteditable="true"], .action-item-text[contenteditable="true"], .action-item-task[contenteditable="true"], .action-item-assignee[contenteditable="true"], .action-item-duedate[contenteditable="true"], .section-header[contenteditable="true"], [data-editable-type][contenteditable="true"]';
+
+            let settings = {
+                fontFamilyKey: 'default',
+                fontFamilyCss: FONT_PRESETS[0].css,
+                fontSize: 16,
+                pasteMode: 'smart',
+                preserveEmphasis: true
+            };
+
+            // 통합 서식 수정 스튜디오의 편집 Draft 상태 (빈 값 = 기존 서식 유지)
+            let studioDraft = {
+                scope: 'container', // 'selection' | 'container' | 'document'
+                fontKey: '',
+                fontSize: '',
+                lineHeight: '',
+                bold: null,      // null(유지) | true | false
+                italic: null,
+                underline: null,
+                strike: null,
+                textColor: '',
+                bgColor: ''
+            };
+
+            let isMounted = false;
+            let activePasteSession = null;
+            let pasteBarTimer = null;
+            let lastUndoSnapshot = null;
+            let inspectorDebounceTimer = null;
+            let lastActiveEditableBox = null;
+            let normalBarManuallyDismissed = false;
+
+            function getPresetByKey(key) {
+                return FONT_PRESETS.find(p => p.key === key) || FONT_PRESETS[0];
+            }
+
+            function findPresetKeyByFontName(fontName) {
+                if (!fontName) return '';
+                const low = String(fontName).toLowerCase().trim();
+                const found = FONT_PRESETS.find(p => p.shortLabel.toLowerCase() === low || p.aliases.includes(low));
+                return found ? found.key : '';
+            }
+
+            function normalizeFontDisplayName(rawFontFamily) {
+                if (!rawFontFamily) return '맑은 고딕';
+                const first = String(rawFontFamily).split(',')[0].replace(/['"]/g, '').trim();
+                if (!first) return '맑은 고딕';
+                const lower = first.toLowerCase();
+                for (const p of FONT_PRESETS) {
+                    if (p.aliases.includes(lower)) return p.shortLabel;
+                }
+                return first;
+            }
+
+            function isFontMatchingStandard(displayFont) {
+                const std = getPresetByKey(settings.fontFamilyKey);
+                if (!displayFont) return true;
+                const low = displayFont.toLowerCase();
+                return low === std.shortLabel.toLowerCase() || std.aliases.includes(low);
+            }
+
+            function isNeutralDarkTextColor(colorStr) {
+                if (!colorStr) return true;
+                const c = colorStr.trim().toLowerCase();
+                if (c === 'inherit' || c === 'initial' || c === 'black' || c === '#000' || c === '#000000' || c === '#2b2b2b' || c === '#20242a') return true;
+                const m = c.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+                if (!m) return false;
+                const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
+                const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                return (maxC <= 95 && (maxC - minC) <= 18);
+            }
+
+            function isNeutralOrWhiteBgColor(colorStr) {
+                if (!colorStr) return true;
+                const c = colorStr.trim().toLowerCase().replace(/\s+/g, '');
+                if (c === 'transparent' || c === 'inherit' || c === 'initial' || c === 'none' || c === 'white' || c === '#fff' || c === '#ffffff') return true;
+                if (c.startsWith('rgba(') && (c.endsWith(',0)') || c.endsWith(',0.0)'))) return true;
+                const m = c.match(/rgba?\((\d+),(\d+),(\d+)/);
+                if (!m) return false;
+                const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
+                const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                const saturation = maxC - minC;
+                if (minC >= 236 && saturation <= 16) return true;
+                if (maxC <= 58 && saturation <= 18) return true;
+                return false;
+            }
+
+            function isFocusedEditorActive() {
+                const overlay = document.getElementById('focusedEditorOverlay');
+                return Boolean(overlay && overlay.classList.contains('active'));
+            }
+
+            function loadSettings(savedStateSettings) {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    if (stored) {
+                        const parsed = JSON.parse(stored);
+                        if (parsed && typeof parsed === 'object') Object.assign(settings, parsed);
+                    }
+                } catch (e) {}
+                if (savedStateSettings && typeof savedStateSettings === 'object') {
+                    Object.assign(settings, savedStateSettings);
+                }
+                const preset = getPresetByKey(settings.fontFamilyKey);
+                settings.fontFamilyKey = preset.key;
+                settings.fontFamilyCss = preset.css;
+                settings.fontSize = Math.min(40, Math.max(10, parseInt(settings.fontSize, 10) || 16));
+                if (!['smart', 'original', 'plain'].includes(settings.pasteMode)) settings.pasteMode = 'smart';
+                settings.preserveEmphasis = settings.preserveEmphasis !== false;
+                applyDocumentStandardCssVars();
+            }
+
+            function saveSettings() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+                } catch (e) {}
+                applyDocumentStandardCssVars();
+                syncAllControlValues();
+                refreshAllInspectorViews();
+            }
+
+            function applyDocumentStandardCssVars() {
+                const preset = getPresetByKey(settings.fontFamilyKey);
+                document.documentElement.style.setProperty('--doc-standard-font', preset.css);
+                document.documentElement.style.setProperty('--doc-standard-size', `${settings.fontSize}px`);
+            }
+
+            function getActiveTargetSurface() {
+                const surface = document.getElementById('focusedEditorSurface');
+                if (isFocusedEditorActive() && surface) {
+                    return surface;
+                }
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && sel.anchorNode) {
+                    const el = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+                    const box = el?.closest?.(NORMAL_EDITABLE_SELECTOR);
+                    if (box && typeof contentArea !== 'undefined' && contentArea.contains(box)) {
+                        lastActiveEditableBox = box;
+                        return box;
+                    }
+                }
+                if (lastActiveEditableBox && lastActiveEditableBox.isConnected) {
+                    return lastActiveEditableBox;
+                }
+                return document.querySelector('#content .insert-area[contenteditable="true"]') || null;
+            }
+
+            function isInsideProtectedNode(node, boundaryRoot) {
+                let cur = node && node.nodeType === 1 ? node : node?.parentElement;
+                while (cur && cur !== boundaryRoot && cur !== document.body) {
+                    if (cur.matches && cur.matches(PROTECTED_SELECTOR)) return true;
+                    cur = cur.parentElement;
+                }
+                return false;
+            }
+
+            function collectTextNodesInRange(range, boundaryRoot) {
+                const nodes = [];
+                if (!range) return nodes;
+                const ancestor = range.commonAncestorContainer;
+                if (ancestor.nodeType === Node.TEXT_NODE) {
+                    if (ancestor.nodeValue && ancestor.nodeValue.trim().length > 0 && !isInsideProtectedNode(ancestor, boundaryRoot)) {
+                        nodes.push(ancestor);
+                    }
+                    return nodes;
+                }
+                try {
+                    const walker = document.createTreeWalker(ancestor, NodeFilter.SHOW_TEXT, null);
+                    let tn;
+                    while ((tn = walker.nextNode())) {
+                        if (!tn.nodeValue || !tn.nodeValue.trim()) continue;
+                        if (isInsideProtectedNode(tn, boundaryRoot)) continue;
+                        try {
+                            if (range.intersectsNode(tn)) {
+                                nodes.push(tn);
+                                if (nodes.length >= 200) break;
+                            }
+                        } catch (e) {}
+                    }
+                } catch (e) {}
+                return nodes;
+            }
+
+            function collectTextNodesInContainer(container) {
+                const nodes = [];
+                if (!container) return nodes;
+                try {
+                    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+                    let tn;
+                    while ((tn = walker.nextNode())) {
+                        if (!tn.nodeValue || !tn.nodeValue.trim()) continue;
+                        if (isInsideProtectedNode(tn, container)) continue;
+                        nodes.push(tn);
+                        if (nodes.length >= 200) break;
+                    }
+                } catch (e) {}
+                return nodes;
+            }
+
+            function inspectNodes(textNodes, fallbackEl, containerForRefSize) {
+                const fonts = new Set();
+                const sizes = new Set();
+                const colors = new Set();
+                const rawColors = new Set();
+                const bgs = new Set();
+                const inventoryMap = new Map();
+                let hasBold = false, hasItalic = false, hasUnderline = false, hasStrike = false;
+                let hasInlineForeignAttr = false;
+                let primaryLineHeight = 1.6;
+
+                const refEl = containerForRefSize || fallbackEl;
+                const refComputedStyle = refEl ? window.getComputedStyle(refEl) : null;
+                const refComputedSize = refComputedStyle ? Math.round(parseFloat(refComputedStyle.fontSize) || settings.fontSize) : settings.fontSize;
+                if (refComputedStyle) {
+                    const lhRatio = parseFloat(refComputedStyle.lineHeight) / parseFloat(refComputedStyle.fontSize);
+                    if (!isNaN(lhRatio) && lhRatio > 0.8 && lhRatio < 4) primaryLineHeight = Number(lhRatio.toFixed(1));
+                }
+
+                const elementsToSample = [];
+                if (textNodes && textNodes.length > 0) {
+                    textNodes.forEach(tn => {
+                        if (tn.parentElement) elementsToSample.push(tn.parentElement);
+                    });
+                } else if (fallbackEl) {
+                    elementsToSample.push(fallbackEl);
+                }
+
+                const seenEls = new Set();
+                elementsToSample.forEach(el => {
+                    if (!el || seenEls.has(el)) return;
+                    seenEls.add(el);
+                    const cs = window.getComputedStyle(el);
+                    const fontName = normalizeFontDisplayName(cs.fontFamily);
+                    const sizePx = Math.round(parseFloat(cs.fontSize) || settings.fontSize);
+                    fonts.add(fontName);
+                    sizes.add(sizePx);
+
+                    const fw = cs.fontWeight;
+                    const isBoldEl = (fw === 'bold' || parseInt(fw, 10) >= 600);
+                    const isItalicEl = (cs.fontStyle === 'italic' || cs.fontStyle === 'oblique');
+                    const td = cs.textDecorationLine || cs.textDecoration || '';
+                    if (isBoldEl) hasBold = true;
+                    if (isItalicEl) hasItalic = true;
+                    if (td.includes('underline')) hasUnderline = true;
+                    if (td.includes('line-through')) hasStrike = true;
+
+                    const hexColor = cs.color ? (typeof rgbToHex === 'function' ? rgbToHex(cs.color) : cs.color) : '#2b2b2b';
+                    rawColors.add(hexColor);
+                    if (cs.color && !isNeutralDarkTextColor(cs.color)) {
+                        colors.add(hexColor);
+                    }
+                    let hexBg = '';
+                    if (cs.backgroundColor && !isNeutralOrWhiteBgColor(cs.backgroundColor)) {
+                        hexBg = typeof rgbToHex === 'function' ? rgbToHex(cs.backgroundColor) : cs.backgroundColor;
+                        bgs.add(hexBg);
+                    }
+
+                    let elIsForeign = !isFontMatchingStandard(fontName);
+                    if (!el.matches(CONTAINER_PRESERVE_SELECTOR)) {
+                        if (el.tagName === 'FONT') { hasInlineForeignAttr = true; elIsForeign = true; }
+                        if (el.style && el.style.fontFamily && !isFontMatchingStandard(normalizeFontDisplayName(el.style.fontFamily))) {
+                            hasInlineForeignAttr = true; elIsForeign = true;
+                        }
+                        if (el.style && el.style.fontSize && Math.abs(sizePx - settings.fontSize) >= 2 && Math.abs(sizePx - refComputedSize) >= 2) {
+                            hasInlineForeignAttr = true; elIsForeign = true;
+                        }
+                    }
+
+                    const invKey = `${fontName}|${sizePx}|${hexColor}|${isBoldEl ? 'B' : ''}`;
+                    if (!inventoryMap.has(invKey)) {
+                        inventoryMap.set(invKey, { font: fontName, size: sizePx, color: hexColor, bg: hexBg, bold: isBoldEl, isForeign: elIsForeign, count: 1 });
+                    } else {
+                        inventoryMap.get(invKey).count += 1;
+                    }
+                });
+
+                const fontArr = Array.from(fonts);
+                const sizeArr = Array.from(sizes).sort((a, b) => a - b);
+                const isMixedFonts = fontArr.length > 1;
+                const isMixedSizes = sizeArr.length > 1;
+                const hasNonStandardFont = fontArr.some(f => !isFontMatchingStandard(f));
+                const isForeign = isMixedFonts || isMixedSizes || hasNonStandardFont || hasInlineForeignAttr;
+
+                return {
+                    fonts: fontArr.length ? fontArr : [getPresetByKey(settings.fontFamilyKey).shortLabel],
+                    sizes: sizeArr.length ? sizeArr : [refComputedSize],
+                    primaryFont: fontArr[0] || getPresetByKey(settings.fontFamilyKey).shortLabel,
+                    primarySize: sizeArr[0] || refComputedSize,
+                    primaryColor: Array.from(rawColors)[0] || '#2b2b2b',
+                    primaryLineHeight,
+                    isMixedFonts,
+                    isMixedSizes,
+                    isForeign,
+                    hasBold,
+                    hasItalic,
+                    hasUnderline,
+                    hasStrike,
+                    colors: Array.from(colors),
+                    bgs: Array.from(bgs),
+                    inventory: Array.from(inventoryMap.values()).slice(0, 8)
+                };
+            }
+
+            function getActiveSelectionRange() {
+                const surface = document.getElementById('focusedEditorSurface');
+                const isFocused = isFocusedEditorActive() && surface;
+                const root = isFocused ? surface : (typeof contentArea !== 'undefined' ? contentArea : document.getElementById('content'));
+                if (!root) return null;
+
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && sel.anchorNode && root.contains(sel.anchorNode)) {
+                    return sel.getRangeAt(0);
+                }
+                if (typeof savedRange !== 'undefined' && savedRange) {
+                    const c = savedRange.commonAncestorContainer;
+                    if (c && root.contains(c.nodeType === 1 ? c : c.parentElement)) {
+                        return savedRange;
+                    }
+                }
+                return null;
+            }
+
+            function inspectCurrentSelectionOrCursor() {
+                const surface = document.getElementById('focusedEditorSurface');
+                const isFocused = isFocusedEditorActive() && surface;
+                const root = isFocused ? surface : (typeof contentArea !== 'undefined' ? contentArea : document.getElementById('content'));
+                const activeBox = isFocused ? surface : getActiveTargetSurface();
+                const range = getActiveSelectionRange();
+
+                const boxInfo = activeBox ? inspectNodes(collectTextNodesInContainer(activeBox), activeBox, activeBox) : null;
+
+                if (range && !range.collapsed) {
+                    const anchorEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+                    const textNodes = collectTextNodesInRange(range, root);
+                    const info = inspectNodes(textNodes, anchorEl, activeBox);
+                    info.hasSelection = true;
+                    info.boxInventory = boxInfo ? boxInfo.inventory : info.inventory;
+                    info.boxHasForeign = boxInfo ? boxInfo.isForeign : info.isForeign;
+                    info.boxFonts = boxInfo ? boxInfo.fonts : info.fonts;
+                    info.boxSizes = boxInfo ? boxInfo.sizes : info.sizes;
+                    return info;
+                }
+
+                if (range && range.collapsed) {
+                    const caretEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+                    const caretInfo = inspectNodes([], caretEl, activeBox);
+                    caretInfo.hasSelection = false;
+                    if (boxInfo) {
+                        caretInfo.boxInventory = boxInfo.inventory;
+                        caretInfo.boxHasForeign = boxInfo.isForeign;
+                        caretInfo.boxFonts = boxInfo.fonts;
+                        caretInfo.boxSizes = boxInfo.sizes;
+                    }
+                    return caretInfo;
+                }
+
+                if (boxInfo) {
+                    boxInfo.hasSelection = false;
+                    boxInfo.boxInventory = boxInfo.inventory;
+                    boxInfo.boxHasForeign = boxInfo.isForeign;
+                    boxInfo.boxFonts = boxInfo.fonts;
+                    boxInfo.boxSizes = boxInfo.sizes;
+                    return boxInfo;
+                }
+                const fallback = inspectNodes([], document.body, document.body);
+                fallback.hasSelection = false;
+                fallback.boxInventory = [];
+                return fallback;
+            }
+
+            // =================================================================
+            // 핵심 정제·통일 알고리즘 (스마트 붙여넣기 & 일괄 통일 공용 엔진)
+            // =================================================================
+            function normalizeDomSubtree(rootEl, options = {}) {
+                if (!rootEl) return 0;
+                const preserveEmphasis = options.preserveEmphasis !== undefined ? options.preserveEmphasis : settings.preserveEmphasis;
+                const isExternalPaste = options.isExternalPaste === true;
+                let cleanedCount = 0;
+
+                rootEl.querySelectorAll('script, style, meta, link, title, iframe, object, embed').forEach(el => {
+                    el.remove();
+                    cleanedCount++;
+                });
+
+                if (isExternalPaste) {
+                    rootEl.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => {
+                        if (isInsideProtectedNode(h, rootEl)) return;
+                        const div = document.createElement('div');
+                        if (preserveEmphasis) {
+                            const strong = document.createElement('strong');
+                            while (h.firstChild) strong.appendChild(h.firstChild);
+                            div.appendChild(strong);
+                        } else {
+                            while (h.firstChild) div.appendChild(h.firstChild);
+                        }
+                        h.parentNode.replaceChild(div, h);
+                        cleanedCount++;
+                    });
+                }
+
+                Array.from(rootEl.querySelectorAll('font')).forEach(fontEl => {
+                    if (isInsideProtectedNode(fontEl, rootEl)) return;
+                    const span = document.createElement('span');
+                    if (preserveEmphasis) {
+                        const col = fontEl.getAttribute('color');
+                        if (col && !isNeutralDarkTextColor(col)) span.style.color = col;
+                    }
+                    while (fontEl.firstChild) span.appendChild(fontEl.firstChild);
+                    fontEl.parentNode.replaceChild(span, fontEl);
+                    cleanedCount++;
+                });
+
+                const allEls = Array.from(rootEl.querySelectorAll('*'));
+                allEls.forEach(el => {
+                    if (!el.parentNode) return;
+                    if (el.matches(PROTECTED_SELECTOR) || isInsideProtectedNode(el, rootEl)) return;
+                    if (el.matches(CONTAINER_PRESERVE_SELECTOR)) return;
+
+                    Array.from(el.attributes).forEach(attr => {
+                        const an = attr.name.toLowerCase();
+                        const av = (attr.value || '').trim().toLowerCase();
+                        if (an.startsWith('on') || ((an === 'href' || an === 'src') && av.startsWith('javascript:'))) {
+                            el.removeAttribute(attr.name);
+                            cleanedCount++;
+                        }
+                    });
+
+                    if (isExternalPaste) {
+                        const cls = el.getAttribute('class') || '';
+                        if (cls && !/\b(resizable-image-wrapper|status-tag|item-group|insert-area|action-item)\b/.test(cls)) {
+                            el.removeAttribute('class');
+                            cleanedCount++;
+                        }
+                        if (el.hasAttribute('id')) el.removeAttribute('id');
+                        ['dir', 'lang', 'align', 'bgcolor', 'face', 'size'].forEach(a => {
+                            if (el.hasAttribute(a)) el.removeAttribute(a);
+                        });
+                    }
+
+                    if (!preserveEmphasis && /^(B|STRONG|I|EM|U|S|DEL|STRIKE|MARK|SUB|SUP)$/.test(el.tagName)) {
+                        const p = el.parentNode;
+                        if (p) {
+                            while (el.firstChild) p.insertBefore(el.firstChild, el);
+                            el.remove();
+                            cleanedCount++;
+                        }
+                        return;
+                    }
+
+                    if (el.hasAttribute('style')) {
+                        const kept = {};
+                        if (preserveEmphasis) {
+                            const fw = (el.style.fontWeight || '').trim().toLowerCase();
+                            if (fw === 'bold' || fw === 'bolder' || parseInt(fw, 10) >= 600) kept.fontWeight = 'bold';
+                            const fs = (el.style.fontStyle || '').trim().toLowerCase();
+                            if (fs === 'italic' || fs === 'oblique') kept.fontStyle = 'italic';
+                            const td = (el.style.textDecoration || el.style.textDecorationLine || '').trim().toLowerCase();
+                            if (td.includes('underline') && td.includes('line-through')) kept.textDecoration = 'underline line-through';
+                            else if (td.includes('underline')) kept.textDecoration = 'underline';
+                            else if (td.includes('line-through')) kept.textDecoration = 'line-through';
+                            const col = (el.style.color || '').trim();
+                            if (col && !isNeutralDarkTextColor(col)) kept.color = col;
+                            const bg = (el.style.backgroundColor || '').trim();
+                            if (bg && !isNeutralOrWhiteBgColor(bg)) kept.backgroundColor = bg;
+                        }
+
+                        if (/^(TABLE|TD|TH)$/.test(el.tagName)) {
+                            if (el.style.border) kept.border = el.style.border;
+                            if (el.style.borderCollapse) kept.borderCollapse = el.style.borderCollapse;
+                            if (el.style.textAlign) kept.textAlign = el.style.textAlign;
+                        }
+
+                        const prevStyleText = el.getAttribute('style') || '';
+                        el.removeAttribute('style');
+                        Object.entries(kept).forEach(([k, v]) => { el.style[k] = v; });
+                        if ((el.getAttribute('style') || '') !== prevStyleText) cleanedCount++;
+                    }
+                });
+
+                const spans = Array.from(rootEl.querySelectorAll('span')).reverse();
+                spans.forEach(sp => {
+                    if (!sp.parentNode) return;
+                    if (isInsideProtectedNode(sp, rootEl)) return;
+                    if (!sp.attributes || sp.attributes.length === 0) {
+                        const p = sp.parentNode;
+                        if (p) {
+                            while (sp.firstChild) p.insertBefore(sp.firstChild, sp);
+                            sp.remove();
+                            cleanedCount++;
+                        }
+                    }
+                });
+
+                return cleanedCount;
+            }
+
+            function normalizeHtmlString(rawHtml, options = {}) {
+                const host = document.createElement('div');
+                host.innerHTML = rawHtml || '';
+                normalizeDomSubtree(host, options);
+                return host.innerHTML;
+            }
+
+            function buildPlainTextFragment(plainText) {
+                const frag = document.createDocumentFragment();
+                const lines = String(plainText || '').replace(/\r\n/g, '\n').split('\n');
+                lines.forEach((line, idx) => {
+                    if (idx > 0) frag.appendChild(document.createElement('br'));
+                    frag.appendChild(document.createTextNode(line));
+                });
+                return frag;
+            }
+
+            // =================================================================
+            // 기존 문자·문장·서식 정밀 부분/일괄 수정 엔진 (원하는 속성만 독립/복합 수정!)
+            // =================================================================
+            function applyDirectModificationsToSubtree(rootEl, mods, isContainerRoot = false) {
+                if (!rootEl || !mods) return 0;
+                let touched = 0;
+
+                // 레거시 <font> 태그가 수정 대상 속성과 충돌하면 정리
+                Array.from(rootEl.querySelectorAll('font')).forEach(f => {
+                    if (isInsideProtectedNode(f, rootEl)) return;
+                    if (mods.fontCss) f.removeAttribute('face');
+                    if (mods.fontSizePx) f.removeAttribute('size');
+                    if (mods.textColor) f.removeAttribute('color');
+                });
+
+                // 기존 하위 요소의 충돌 인라인 속성 정리
+                Array.from(rootEl.querySelectorAll('*')).forEach(el => {
+                    if (!el.parentNode) return;
+                    if (el.matches(PROTECTED_SELECTOR) || isInsideProtectedNode(el, rootEl)) return;
+                    if (el.matches(CONTAINER_PRESERVE_SELECTOR)) return;
+
+                    if (mods.fontCss && el.style.fontFamily) { el.style.fontFamily = ''; touched++; }
+                    if (mods.fontSizePx && el.style.fontSize) { el.style.fontSize = ''; touched++; }
+                    if (mods.lineHeight && el.style.lineHeight) { el.style.lineHeight = ''; touched++; }
+                    if (mods.textColor && el.style.color) { el.style.color = ''; touched++; }
+                    if (mods.bgColor && (el.style.backgroundColor || el.style.background)) {
+                        el.style.backgroundColor = '';
+                        el.style.background = '';
+                        touched++;
+                    }
+                    if (mods.bold !== null) {
+                        el.style.fontWeight = '';
+                        if (mods.bold === false && (el.tagName === 'B' || el.tagName === 'STRONG')) {
+                            const p = el.parentNode;
+                            while (el.firstChild) p.insertBefore(el.firstChild, el);
+                            el.remove();
+                            touched++;
+                            return;
+                        }
+                    }
+                    if (mods.italic !== null) {
+                        el.style.fontStyle = '';
+                        if (mods.italic === false && (el.tagName === 'I' || el.tagName === 'EM')) {
+                            const p = el.parentNode;
+                            while (el.firstChild) p.insertBefore(el.firstChild, el);
+                            el.remove();
+                            touched++;
+                            return;
+                        }
+                    }
+                    if (mods.underline !== null || mods.strike !== null) {
+                        if (mods.underline === false && el.tagName === 'U') {
+                            const p = el.parentNode;
+                            while (el.firstChild) p.insertBefore(el.firstChild, el);
+                            el.remove();
+                            touched++;
+                            return;
+                        }
+                        if (mods.strike === false && /^(S|STRIKE|DEL)$/.test(el.tagName)) {
+                            const p = el.parentNode;
+                            while (el.firstChild) p.insertBefore(el.firstChild, el);
+                            el.remove();
+                            touched++;
+                            return;
+                        }
+                        if (el.style.textDecoration || el.style.textDecorationLine) {
+                            el.style.textDecoration = '';
+                            el.style.textDecorationLine = '';
+                        }
+                    }
+                });
+
+                // 실제 변경된 스타일 객체를 계산
+                const styleToApply = {};
+                if (mods.fontCss) styleToApply.fontFamily = mods.fontCss;
+                if (mods.fontSizePx) styleToApply.fontSize = `${mods.fontSizePx}px`;
+                if (mods.lineHeight) styleToApply.lineHeight = String(mods.lineHeight);
+                if (mods.textColor) styleToApply.color = mods.textColor;
+                if (mods.bgColor && mods.bgColor !== 'transparent') styleToApply.backgroundColor = mods.bgColor;
+                if (mods.bold === true) styleToApply.fontWeight = 'bold';
+                else if (mods.bold === false) styleToApply.fontWeight = 'normal';
+                if (mods.italic === true) styleToApply.fontStyle = 'italic';
+                else if (mods.italic === false) styleToApply.fontStyle = 'normal';
+
+                const decs = [];
+                if (mods.underline === true) decs.push('underline');
+                if (mods.strike === true) decs.push('line-through');
+                if (decs.length > 0) styleToApply.textDecoration = decs.join(' ');
+                else if (mods.underline === false || mods.strike === false) styleToApply.textDecoration = 'none';
+
+                if (Object.keys(styleToApply).length === 0) return touched;
+
+                if (isContainerRoot) {
+                    // 컨테이너 루트에 안전하게 스타일 반영 (배경색은 컨테이너 배경이 아닌 텍스트 노드 래핑으로 보호!)
+                    const containerSafeKeys = ['fontFamily', 'fontSize', 'lineHeight', 'color', 'fontWeight', 'fontStyle', 'textDecoration'];
+                    containerSafeKeys.forEach(k => {
+                        if (styleToApply[k] !== undefined) {
+                            rootEl.style[k] = styleToApply[k];
+                            touched++;
+                        }
+                    });
+                    // 형광펜(backgroundColor)은 컨테이너 자체가 아닌 내부 텍스트 노드에만 안전 래핑 (입력창 배경색 보호!)
+                    if (styleToApply.backgroundColor) {
+                        const tNodes = collectTextNodesInContainer(rootEl);
+                        tNodes.forEach(tn => {
+                            if (!tn.parentNode) return;
+                            const sp = document.createElement('span');
+                            sp.style.backgroundColor = styleToApply.backgroundColor;
+                            tn.parentNode.insertBefore(sp, tn);
+                            sp.appendChild(tn);
+                            touched++;
+                        });
+                    }
+                } else {
+                    // 선택 영역 조각(tempHost): 각 텍스트/인라인 영역을 깔끔히 감싸기
+                    const wrapper = document.createElement('span');
+                    Object.entries(styleToApply).forEach(([k, v]) => { wrapper.style[k] = v; });
+                    while (rootEl.firstChild) wrapper.appendChild(rootEl.firstChild);
+                    rootEl.appendChild(wrapper);
+                    touched++;
+                }
+
+                // 빈 span 정리
+                Array.from(rootEl.querySelectorAll('span')).reverse().forEach(sp => {
+                    if (!sp.parentNode || isInsideProtectedNode(sp, rootEl)) return;
+                    if ((!sp.getAttribute('style') || sp.style.cssText.trim() === '') && (!sp.className || sp.className.trim() === '') && sp.attributes.length <= 1) {
+                        const p = sp.parentNode;
+                        while (sp.firstChild) p.insertBefore(sp.firstChild, sp);
+                        sp.remove();
+                    }
+                });
+
+                return touched;
+            }
+
+            function applyBatchOrPartialModifications(customDraft) {
+                const draft = customDraft || studioDraft;
+                const mods = {
+                    fontCss: draft.fontKey ? getPresetByKey(draft.fontKey).css : '',
+                    fontSizePx: draft.fontSize ? Math.min(60, Math.max(10, parseInt(draft.fontSize, 10) || 0)) : 0,
+                    lineHeight: draft.lineHeight || '',
+                    bold: draft.bold,
+                    italic: draft.italic,
+                    underline: draft.underline,
+                    strike: draft.strike,
+                    textColor: draft.textColor || '',
+                    bgColor: draft.bgColor || ''
+                };
+
+                const hasAnyMod = Boolean(
+                    mods.fontCss || mods.fontSizePx || mods.lineHeight ||
+                    mods.bold !== null || mods.italic !== null || mods.underline !== null || mods.strike !== null ||
+                    mods.textColor || mods.bgColor
+                );
+                if (!hasAnyMod) {
+                    if (typeof showMessage === 'function') showMessage('변경할 글꼴·크기·스타일·색상을 하나 이상 선택해 주세요.', 'warning', 2200);
+                    return false;
+                }
+
+                const scope = draft.scope || 'container';
+
+                if (scope === 'selection') {
+                    if (typeof restoreSelection === 'function') restoreSelection();
+                    const sel = window.getSelection();
+                    const activeSurface = getActiveTargetSurface();
+                    if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !activeSurface) {
+                        if (typeof showMessage === 'function') showMessage('부분 수정할 텍스트를 먼저 드래그 선택하거나 적용 범위를 "현재 칸 전체"로 변경해 주세요.', 'warning', 2600);
+                        return false;
+                    }
+
+                    lastUndoSnapshot = {
+                        type: 'single',
+                        items: [{ el: activeSurface, html: activeSurface.innerHTML, styleAttr: activeSurface.getAttribute('style') || '' }],
+                        label: '선택 영역 서식 부분 수정'
+                    };
+
+                    const range = sel.getRangeAt(0);
+                    const extracted = range.extractContents();
+                    const tempHost = document.createElement('div');
+                    tempHost.appendChild(extracted);
+
+                    applyDirectModificationsToSubtree(tempHost, mods, false);
+
+                    const frag = document.createDocumentFragment();
+                    let firstN = null, lastN = null;
+                    Array.from(tempHost.childNodes).forEach((n, i) => {
+                        if (i === 0) firstN = n;
+                        lastN = n;
+                        frag.appendChild(n);
+                    });
+                    range.insertNode(frag);
+
+                    if (firstN && lastN) {
+                        const nr = document.createRange();
+                        nr.setStartBefore(firstN);
+                        nr.setEndAfter(lastN);
+                        sel.removeAllRanges();
+                        sel.addRange(nr);
+                        if (typeof savedRange !== 'undefined') savedRange = nr.cloneRange();
+                    }
+
+                    if (typeof processPastedImages === 'function') processPastedImages(activeSurface);
+                    if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(activeSurface);
+                    refreshAllInspectorViews();
+                    showUndoActionBar('✅ 선택 영역 서식 부분 수정이 적용되었습니다.');
+                    return true;
+                }
+
+                if (scope === 'container') {
+                    const container = getActiveTargetSurface();
+                    if (!container) {
+                        if (typeof showMessage === 'function') showMessage('수정할 입력창을 먼저 클릭해 주세요.', 'warning');
+                        return false;
+                    }
+                    lastUndoSnapshot = {
+                        type: 'single',
+                        items: [{ el: container, html: container.innerHTML, styleAttr: container.getAttribute('style') || '' }],
+                        label: container.id === 'focusedEditorSurface' ? '확대 편집창 전체 서식 수정' : '현재 입력창 전체 서식 수정'
+                    };
+
+                    applyDirectModificationsToSubtree(container, mods, true);
+                    if (typeof processPastedImages === 'function') processPastedImages(container);
+                    if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(container);
+                    refreshAllInspectorViews();
+                    const targetLabel = container.id === 'focusedEditorSurface' ? '확대 편집창 전체' : '현재 입력창 전체';
+                    showUndoActionBar(`✅ ${targetLabel} 서식이 일괄 수정되었습니다.`);
+                    return true;
+                }
+
+                if (scope === 'document') {
+                    const boxes = Array.from(document.querySelectorAll('#content .insert-area[contenteditable="true"]'));
+                    if (boxes.length === 0) return false;
+                    lastUndoSnapshot = {
+                        type: 'doc',
+                        items: boxes.map(el => ({ el, html: el.innerHTML, styleAttr: el.getAttribute('style') || '' })),
+                        label: '문서 전체 본문 서식 일괄 수정'
+                    };
+                    boxes.forEach(box => {
+                        applyDirectModificationsToSubtree(box, mods, true);
+                        if (typeof processPastedImages === 'function') processPastedImages(box);
+                        if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(box);
+                    });
+                    refreshAllInspectorViews();
+                    showUndoActionBar(`📑 문서 전체 ${boxes.length}개 입력창 서식이 일괄 수정되었습니다.`);
+                    return true;
+                }
+
+                return false;
+            }
+
+            // =================================================================
+            // 일괄 통일 실행기 (선택 영역 / 현재 입력창 / 문서 전체 + 1클릭 되돌리기)
+            // =================================================================
+            function unifySelection(overridePreserve) {
+                if (typeof restoreSelection === 'function') restoreSelection();
+                const sel = window.getSelection();
+                if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+                    if (typeof showMessage === 'function') showMessage('통일할 텍스트를 먼저 선택하거나 "현재 칸 통일"을 사용하세요.', 'warning');
+                    return false;
+                }
+                const range = sel.getRangeAt(0);
+                const activeSurface = getActiveTargetSurface();
+                if (!activeSurface) return false;
+
+                lastUndoSnapshot = {
+                    type: 'single',
+                    items: [{ el: activeSurface, html: activeSurface.innerHTML, styleAttr: activeSurface.getAttribute('style') || '' }],
+                    label: '선택 영역 서식 통일'
+                };
+
+                const extracted = range.extractContents();
+                const tempHost = document.createElement('div');
+                tempHost.appendChild(extracted);
+
+                const preserve = overridePreserve !== undefined ? overridePreserve : settings.preserveEmphasis;
+                normalizeDomSubtree(tempHost, { preserveEmphasis: preserve, isExternalPaste: false });
+
+                const stdPreset = getPresetByKey(settings.fontFamilyKey);
+                const needsCustomInline = (settings.fontFamilyKey !== 'default') || (settings.fontSize !== 16 && activeSurface.id !== 'focusedEditorSurface');
+
+                const frag = document.createDocumentFragment();
+                let firstInserted = null, lastInserted = null;
+
+                if (needsCustomInline) {
+                    const wrapper = document.createElement('span');
+                    if (settings.fontFamilyKey !== 'default') wrapper.style.fontFamily = stdPreset.css;
+                    if (settings.fontSize !== 16 && activeSurface.id !== 'focusedEditorSurface') wrapper.style.fontSize = `${settings.fontSize}px`;
+                    while (tempHost.firstChild) wrapper.appendChild(tempHost.firstChild);
+                    firstInserted = wrapper;
+                    lastInserted = wrapper;
+                    frag.appendChild(wrapper);
+                } else {
+                    Array.from(tempHost.childNodes).forEach((n, i) => {
+                        if (i === 0) firstInserted = n;
+                        lastInserted = n;
+                        frag.appendChild(n);
+                    });
+                }
+
+                range.insertNode(frag);
+
+                if (firstInserted && lastInserted) {
+                    const newRange = document.createRange();
+                    newRange.setStartBefore(firstInserted);
+                    newRange.setEndAfter(lastInserted);
+                    sel.removeAllRanges();
+                    sel.addRange(newRange);
+                    if (typeof savedRange !== 'undefined') savedRange = newRange.cloneRange();
+                }
+
+                if (typeof processPastedImages === 'function') processPastedImages(activeSurface);
+                if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(activeSurface);
+                refreshAllInspectorViews();
+                showUndoActionBar(`✨ 선택 영역을 ${stdPreset.shortLabel} ${settings.fontSize}px 표준 서식으로 통일했습니다.`);
+                return true;
+            }
+
+            function unifyContainer(targetEl, overridePreserve) {
+                const container = targetEl || getActiveTargetSurface();
+                if (!container) {
+                    if (typeof showMessage === 'function') showMessage('통일할 입력창을 먼저 클릭해 주세요.', 'warning');
+                    return false;
+                }
+
+                lastUndoSnapshot = {
+                    type: 'single',
+                    items: [{ el: container, html: container.innerHTML, styleAttr: container.getAttribute('style') || '' }],
+                    label: '현재 입력창 서식 통일'
+                };
+
+                const preserve = overridePreserve !== undefined ? overridePreserve : settings.preserveEmphasis;
+                const cleanedCount = normalizeDomSubtree(container, { preserveEmphasis: preserve, isExternalPaste: false });
+
+                const stdPreset = getPresetByKey(settings.fontFamilyKey);
+                container.style.fontFamily = (settings.fontFamilyKey !== 'default') ? stdPreset.css : '';
+                container.style.color = '';
+                container.style.fontWeight = '';
+                container.style.fontStyle = '';
+                container.style.textDecoration = '';
+                container.style.lineHeight = '';
+                if (container.id !== 'focusedEditorSurface') {
+                    container.style.fontSize = (settings.fontSize !== 16) ? `${settings.fontSize}px` : '';
+                } else {
+                    container.style.fontSize = '';
+                }
+
+                if (typeof processPastedImages === 'function') processPastedImages(container);
+                if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(container);
+                refreshAllInspectorViews();
+
+                const targetLabel = container.id === 'focusedEditorSurface' ? '확대 편집창 전체' : '현재 입력창 전체';
+                showUndoActionBar(`✨ ${targetLabel} 서식 통일 완료 (${stdPreset.shortLabel} · ${settings.fontSize}px, ${cleanedCount}건 정제)`);
+                return true;
+            }
+
+            function unifyWholeDocument(overridePreserve) {
+                const boxes = Array.from(document.querySelectorAll('#content .insert-area[contenteditable="true"]'));
+                if (boxes.length === 0) {
+                    if (typeof showMessage === 'function') showMessage('통일할 본문 입력창이 없습니다.', 'warning');
+                    return false;
+                }
+
+                lastUndoSnapshot = {
+                    type: 'doc',
+                    items: boxes.map(el => ({ el, html: el.innerHTML, styleAttr: el.getAttribute('style') || '' })),
+                    label: '문서 전체 본문 일괄 통일'
+                };
+
+                const preserve = overridePreserve !== undefined ? overridePreserve : settings.preserveEmphasis;
+                const stdPreset = getPresetByKey(settings.fontFamilyKey);
+                let totalCleaned = 0;
+
+                boxes.forEach(box => {
+                    totalCleaned += normalizeDomSubtree(box, { preserveEmphasis: preserve, isExternalPaste: false });
+                    box.style.fontFamily = (settings.fontFamilyKey !== 'default') ? stdPreset.css : '';
+                    box.style.fontSize = (settings.fontSize !== 16) ? `${settings.fontSize}px` : '';
+                    box.style.color = '';
+                    box.style.fontWeight = '';
+                    box.style.fontStyle = '';
+                    box.style.textDecoration = '';
+                    box.style.lineHeight = '';
+                    if (typeof processPastedImages === 'function') processPastedImages(box);
+                    if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(box);
+                });
+
+                refreshAllInspectorViews();
+                showUndoActionBar(`📑 문서 전체 ${boxes.length}개 입력창 일괄 통일 완료 (${stdPreset.shortLabel} · ${settings.fontSize}px, ${totalCleaned}건 정제)`);
+                return true;
+            }
+
+            function undoLastUnify() {
+                if (!lastUndoSnapshot || !lastUndoSnapshot.items) return false;
+                lastUndoSnapshot.items.forEach(item => {
+                    if (item.el && item.el.isConnected) {
+                        item.el.innerHTML = item.html;
+                        if (item.styleAttr !== undefined) {
+                            if (item.styleAttr) item.el.setAttribute('style', item.styleAttr);
+                            else item.el.removeAttribute('style');
+                        }
+                        if (typeof processPastedImages === 'function') processPastedImages(item.el);
+                    }
+                });
+                const label = lastUndoSnapshot.label || '서식 수정';
+                lastUndoSnapshot = null;
+                hidePasteQuickBar();
+                refreshAllInspectorViews();
+                if (typeof showMessage === 'function') showMessage(`↩ ${label} 작업을 이전 상태로 되돌렸습니다.`, 'info', 2400);
+                return true;
+            }
+
+            // =================================================================
+            // 스마트 붙여넣기 세션 & 즉시 전환 액션 바
+            // =================================================================
+            function findBatchMarkers(container, batchId) {
+                if (!container || !batchId) return null;
+                const walker = document.createTreeWalker(container, NodeFilter.SHOW_COMMENT, null);
+                let startComment = null, endComment = null, node;
+                while ((node = walker.nextNode())) {
+                    if (node.nodeValue === 'paste-start:' + batchId) startComment = node;
+                    else if (node.nodeValue === 'paste-end:' + batchId) endComment = node;
+                    if (startComment && endComment) break;
+                }
+                return (startComment && endComment) ? { startComment, endComment } : null;
+            }
+
+            function cleanupBatchMarkers(session) {
+                if (!session) return;
+                const found = findBatchMarkers(session.targetContainer, session.batchId);
+                if (found) {
+                    found.startComment.parentNode?.removeChild(found.startComment);
+                    found.endComment.parentNode?.removeChild(found.endComment);
+                }
+            }
+
+            function switchPasteSessionMode(newMode) {
+                if (!activePasteSession) return false;
+                const { targetContainer, batchId, rawHtml, smartHtml, plainText } = activePasteSession;
+                const markers = findBatchMarkers(targetContainer, batchId);
+                if (!markers) {
+                    hidePasteQuickBar();
+                    return false;
+                }
+
+                const range = document.createRange();
+                range.setStartAfter(markers.startComment);
+                range.setEndBefore(markers.endComment);
+                range.deleteContents();
+
+                const insertFrag = document.createDocumentFragment();
+                if (newMode === 'plain') {
+                    insertFrag.appendChild(buildPlainTextFragment(plainText));
+                } else {
+                    const htmlStr = (newMode === 'original') ? rawHtml : smartHtml;
+                    const tempHost = document.createElement('div');
+                    tempHost.innerHTML = htmlStr;
+                    while (tempHost.firstChild) insertFrag.appendChild(tempHost.firstChild);
+                }
+                range.insertNode(insertFrag);
+
+                const sel = window.getSelection();
+                if (sel) {
+                    const afterRange = document.createRange();
+                    afterRange.setStartAfter(markers.endComment);
+                    afterRange.collapse(true);
+                    sel.removeAllRanges();
+                    sel.addRange(afterRange);
+                }
+
+                activePasteSession.currentMode = newMode;
+                if (typeof processPastedImages === 'function') processPastedImages(targetContainer);
+                if (typeof sanitizeWhiteBackgroundSpans === 'function') sanitizeWhiteBackgroundSpans(targetContainer);
+
+                renderPasteQuickBarForSession();
+                refreshAllInspectorViews();
+                return true;
+            }
+
+            function registerPasteSession(session) {
+                if (activePasteSession && activePasteSession.batchId !== session.batchId) {
+                    cleanupBatchMarkers(activePasteSession);
+                }
+                activePasteSession = session;
+                renderPasteQuickBarForSession();
+            }
+
+            function renderPasteQuickBarForSession() {
+                const bar = document.getElementById('pasteQuickActionBar');
+                const statusEl = document.getElementById('pasteQuickStatusText');
+                const btnsEl = document.getElementById('pasteQuickActionBtns');
+                if (!bar || !statusEl || !btnsEl || !activePasteSession) return;
+
+                const stdPreset = getPresetByKey(settings.fontFamilyKey);
+                const modeLabels = {
+                    smart: `✨ 서식 통일됨 (${stdPreset.shortLabel} · ${settings.fontSize}px)`,
+                    original: '🌐 원본 웹 서식 적용됨',
+                    plain: '📄 순수 텍스트 적용됨'
+                };
+                statusEl.textContent = modeLabels[activePasteSession.currentMode] || modeLabels.smart;
+
+                btnsEl.innerHTML = '';
+                [
+                    { mode: 'smart', label: '✨ 서식 통일' },
+                    { mode: 'original', label: '🌐 원본 서식' },
+                    { mode: 'plain', label: '📄 순수 텍스트' }
+                ].forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'paste-mode-chip' + (activePasteSession.currentMode === opt.mode ? ' active' : '');
+                    btn.textContent = opt.label;
+                    btn.addEventListener('mousedown', e => e.preventDefault());
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        switchPasteSessionMode(opt.mode);
+                        resetPasteBarTimer(8000);
+                    });
+                    btnsEl.appendChild(btn);
+                });
+
+                bar.classList.add('visible');
+                bar.style.display = 'flex';
+                resetPasteBarTimer(7000);
+            }
+
+            function showUndoActionBar(messageText) {
+                const bar = document.getElementById('pasteQuickActionBar');
+                const statusEl = document.getElementById('pasteQuickStatusText');
+                const btnsEl = document.getElementById('pasteQuickActionBtns');
+                if (!bar || !statusEl || !btnsEl) {
+                    if (typeof showMessage === 'function') showMessage(messageText, 'success');
+                    return;
+                }
+
+                if (activePasteSession) {
+                    cleanupBatchMarkers(activePasteSession);
+                    activePasteSession = null;
+                }
+
+                statusEl.textContent = messageText;
+                btnsEl.innerHTML = '';
+                if (lastUndoSnapshot) {
+                    const undoBtn = document.createElement('button');
+                    undoBtn.type = 'button';
+                    undoBtn.className = 'paste-mode-chip undo-chip';
+                    undoBtn.textContent = '↩ 되돌리기';
+                    undoBtn.addEventListener('mousedown', e => e.preventDefault());
+                    undoBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        undoLastUnify();
+                    });
+                    btnsEl.appendChild(undoBtn);
+                }
+
+                bar.classList.add('visible');
+                bar.style.display = 'flex';
+                resetPasteBarTimer(8000);
+            }
+
+            function resetPasteBarTimer(ms = 7000) {
+                clearTimeout(pasteBarTimer);
+                pasteBarTimer = setTimeout(() => { hidePasteQuickBar(); }, ms);
+            }
+
+            function hidePasteQuickBar() {
+                clearTimeout(pasteBarTimer);
+                if (activePasteSession) {
+                    cleanupBatchMarkers(activePasteSession);
+                    activePasteSession = null;
+                }
+                const bar = document.getElementById('pasteQuickActionBar');
+                if (bar) {
+                    bar.classList.remove('visible');
+                    bar.style.display = 'none';
+                }
+            }
+
+            // =================================================================
+            // UI 동기화 (플로팅 툴바 + 일반 화면 실시간 바 + 확대 편집창 + 통합 스튜디오 + 메뉴)
+            // =================================================================
+            function syncFloatingToolbarUi() {
+                const info = inspectCurrentSelectionOrCursor();
+                const fontBtn = document.getElementById('floatFontFamilyBtn');
+                const fontLabel = document.getElementById('floatFontFamilyLabel');
+                const unifyBtn = document.getElementById('floatBtnUnifyFormat');
+                const sizeInput = document.getElementById('floatFontSize');
+
+                if (fontLabel) fontLabel.textContent = info.isMixedFonts ? '혼합 ⚠' : info.primaryFont;
+                if (fontBtn) {
+                    fontBtn.classList.toggle('is-foreign', info.isForeign);
+                    fontBtn.title = info.isForeign
+                        ? `외부/혼합 서식 감지됨 (${info.fonts.join(', ')} · ${info.sizes.map(s => s + 'px').join(', ')})`
+                        : `현재 글꼴: ${info.primaryFont} (${info.primarySize}px)`;
+                }
+                if (unifyBtn) unifyBtn.classList.toggle('needs-unify', info.isForeign);
+                if (sizeInput && document.activeElement !== sizeInput) {
+                    if (info.isMixedSizes) { sizeInput.value = ''; sizeInput.placeholder = '혼합'; }
+                    else { sizeInput.placeholder = ''; sizeInput.value = info.primarySize; }
+                }
+
+                const diagCard = document.getElementById('floatTypoDiagCard');
+                const diagStatus = document.getElementById('floatTypoDiagStatus');
+                const diagFonts = document.getElementById('floatTypoDiagFonts');
+                const diagSizes = document.getElementById('floatTypoDiagSizes');
+                const diagTags = document.getElementById('floatTypoDiagTags');
+
+                if (diagCard) diagCard.classList.toggle('is-foreign', info.isForeign);
+                if (diagStatus) {
+                    diagStatus.textContent = info.isMixedFonts || info.isMixedSizes
+                        ? '⚠ 혼합 서식 감지'
+                        : (info.isForeign ? '⚠ 외부 서식 감지' : '✅ 표준 서식 일치');
+                }
+                if (diagFonts) diagFonts.textContent = info.fonts.join(', ');
+                if (diagSizes) diagSizes.textContent = info.sizes.map(s => `${s}px`).join(', ');
+                if (diagTags) {
+                    const tags = [];
+                    if (info.hasBold) tags.push('굵게');
+                    if (info.hasItalic) tags.push('기울임');
+                    if (info.hasUnderline) tags.push('밑줄');
+                    if (info.hasStrike) tags.push('취소선');
+                    info.colors.slice(0, 2).forEach(c => tags.push(`글자 ${c}`));
+                    info.bgs.slice(0, 2).forEach(c => tags.push(`형광 ${c}`));
+                    if (tags.length === 0) tags.push('기본 본문');
+                    diagTags.innerHTML = tags.map(t => `<span class="typo-diag-tag">${t}</span>`).join('');
+                }
+
+                const grid = document.getElementById('floatFontPresetGrid');
+                if (grid) {
+                    grid.querySelectorAll('.typo-font-option-btn').forEach(btn => {
+                        const preset = getPresetByKey(btn.dataset.fontKey);
+                        const isMatch = !info.isMixedFonts && (info.primaryFont.toLowerCase() === preset.shortLabel.toLowerCase() || preset.aliases.includes(info.primaryFont.toLowerCase()));
+                        btn.classList.toggle('active', isMatch);
+                    });
+                }
+            }
+
+            function syncNormalLiveFormatBarUi(info) {
+                const bar = document.getElementById('normalLiveFormatBar');
+                if (!bar) return;
+
+                const isMobile = window.innerWidth <= 600 || window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+                const floatTb = document.getElementById('textFormatToolbar');
+                const isFloatTbVisible = floatTb && floatTb.style.display !== 'none';
+                const pasteBar = document.getElementById('pasteQuickActionBar');
+                const isPasteBarVisible = pasteBar && pasteBar.classList.contains('visible') && pasteBar.style.display !== 'none';
+                const studioOpen = document.getElementById('unifiedFormatStudio')?.classList.contains('open');
+
+                const shouldShow = !isFocusedEditorActive() && !normalBarManuallyDismissed && Boolean(lastActiveEditableBox && lastActiveEditableBox.isConnected)
+                    && !(isMobile && (isFloatTbVisible || isPasteBarVisible || studioOpen));
+
+                bar.classList.toggle('visible', shouldShow);
+                if (!shouldShow) {
+                    bar.style.display = 'none';
+                    return;
+                }
+                bar.style.display = 'inline-flex';
+
+                const hasAnyForeign = info.isForeign || info.boxHasForeign === true;
+                const chip = document.getElementById('normalFormatInspectorChip');
+                const chipText = document.getElementById('normalFormatChipText');
+                const unifyBtn = document.getElementById('normalQuickUnifyBtn');
+
+                if (chip) chip.classList.toggle('is-foreign', hasAnyForeign);
+                if (chipText) {
+                    const fontTxt = info.isMixedFonts ? '혼합 폰트' : info.primaryFont;
+                    const sizeTxt = info.isMixedSizes ? `${info.sizes[0]}~${info.sizes[info.sizes.length - 1]}px` : `${info.primarySize}px`;
+                    const suffix = hasAnyForeign ? (info.boxHasForeign && !info.isForeign ? ' · 혼합있음' : ' · 외부') : ' · 표준';
+                    chipText.textContent = `${fontTxt} · ${sizeTxt}${suffix}`;
+                }
+                if (unifyBtn) unifyBtn.classList.toggle('needs-unify', hasAnyForeign);
+            }
+
+            function syncFocusedEditorInspectorUi(info) {
+                if (!isFocusedEditorActive()) return;
+                const hasAnyForeign = info.isForeign || info.boxHasForeign === true;
+
+                const chip = document.getElementById('focusedFormatInspectorChip');
+                const chipText = document.getElementById('focusedFormatChipText');
+                const unifyBtn = document.getElementById('focusedUnifyFormatBtn');
+
+                if (chip) chip.classList.toggle('is-foreign', hasAnyForeign);
+                if (chipText) {
+                    const fontTxt = info.isMixedFonts ? '혼합 폰트' : info.primaryFont;
+                    const sizeTxt = info.isMixedSizes ? `${info.sizes[0]}~${info.sizes[info.sizes.length - 1]}px` : `${info.primarySize}px`;
+                    const suffix = hasAnyForeign ? (info.boxHasForeign && !info.isForeign ? ' · 혼합있음' : ' · 외부') : ' · 표준';
+                    chipText.textContent = `${fontTxt} · ${sizeTxt}${suffix}`;
+                }
+                if (unifyBtn) unifyBtn.classList.toggle('needs-unify', hasAnyForeign);
+            }
+
+            function syncUnifiedStudioUi(info) {
+                const studio = document.getElementById('unifiedFormatStudio');
+                if (!studio || !studio.classList.contains('open')) return;
+
+                const isFocused = isFocusedEditorActive();
+                const ctxBadge = document.getElementById('ufsContextBadge');
+                if (ctxBadge) ctxBadge.textContent = isFocused ? '확대 편집창' : '일반 화면';
+
+                const hintEl = document.getElementById('ufsSelectionHint');
+                if (hintEl) hintEl.textContent = info.hasSelection ? '선택 영역 기준' : '커서 + 칸 전체 기준';
+
+                const hasAnyForeign = info.isForeign || info.boxHasForeign === true;
+                const diagBox = document.getElementById('ufsDiagBox');
+                const statusEl = document.getElementById('ufsDiagStatus');
+                const fontsEl = document.getElementById('ufsDiagFonts');
+                const sizesEl = document.getElementById('ufsDiagSizes');
+                const stylesEl = document.getElementById('ufsDiagStyles');
+                const colorsEl = document.getElementById('ufsDiagColors');
+                const invListEl = document.getElementById('ufsInventoryList');
+
+                if (diagBox) diagBox.classList.toggle('is-foreign', hasAnyForeign);
+                if (statusEl) {
+                    if (info.isMixedFonts || info.isMixedSizes) statusEl.textContent = '⚠ 여러 폰트·크기가 혼합되어 있습니다';
+                    else if (info.isForeign) statusEl.textContent = '⚠ 외부 서식 감지됨 (수정/통일 가능)';
+                    else if (info.boxHasForeign) statusEl.textContent = '⚠ 현재 칸 내 다른 문장에 외부 서식 혼재';
+                    else statusEl.textContent = '✅ 문서 표준 서식과 일치합니다';
+                }
+                if (fontsEl) {
+                    const allFonts = (info.boxFonts && info.boxFonts.length > 1 && !info.hasSelection) ? info.boxFonts : info.fonts;
+                    fontsEl.textContent = allFonts.join(', ');
+                }
+                if (sizesEl) {
+                    const allSizes = (info.boxSizes && info.boxSizes.length > 1 && !info.hasSelection) ? info.boxSizes : info.sizes;
+                    sizesEl.textContent = allSizes.map(s => `${s}px`).join(', ');
+                }
+                if (stylesEl) {
+                    const st = [];
+                    if (info.hasBold) st.push('굵게');
+                    if (info.hasItalic) st.push('기울임');
+                    if (info.hasUnderline) st.push('밑줄');
+                    if (info.hasStrike) st.push('취소선');
+                    stylesEl.textContent = `${st.length ? st.join(', ') : '일반 텍스트'} · 줄간격 ${info.primaryLineHeight}`;
+                }
+                if (colorsEl) {
+                    const textHex = (info.primaryColor || '#2B2B2B').toUpperCase();
+                    const bgHex = info.bgs && info.bgs.length ? info.bgs[0].toUpperCase() : '';
+                    colorsEl.innerHTML =
+                        `<span class="ufs-color-dot" style="background:${textHex};"></span>글자 ${textHex}` +
+                        (bgHex ? ` · <span class="ufs-color-dot" style="background:${bgHex};"></span>형광 ${bgHex}` : ' · 배경 없음');
+                }
+
+                // 현재 입력창 내 사용 중인 기존 서식 목록 칩 렌더링 (클릭 시 스포이드 복사!)
+                if (invListEl) {
+                    const inv = info.boxInventory || info.inventory || [];
+                    invListEl.innerHTML = '';
+                    if (inv.length === 0) {
+                        invListEl.style.display = 'none';
+                    } else {
+                        invListEl.style.display = 'flex';
+                        inv.forEach(item => {
+                            const chip = document.createElement('button');
+                            chip.type = 'button';
+                            chip.className = 'ufs-inv-chip' + (item.isForeign ? ' is-foreign' : '');
+                            chip.title = '클릭하면 이 기존 서식을 아래 수정 입력란에 불러옵니다';
+                            chip.innerHTML = `<span class="ufs-color-dot" style="background:${item.color}; margin-right:2px;"></span>${item.font} · ${item.size}px${item.bold ? ' · B' : ''} (${item.count})`;
+                            chip.addEventListener('mousedown', e => e.preventDefault());
+                            chip.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                studioDraft.fontKey = findPresetKeyByFontName(item.font);
+                                studioDraft.fontSize = String(item.size);
+                                studioDraft.textColor = item.color;
+                                studioDraft.bold = item.bold ? true : null;
+                                syncStudioDraftControls();
+                                if (typeof showMessage === 'function') {
+                                    showMessage(`기존 서식(${item.font} · ${item.size}px)을 수정 폼에 불러왔습니다.`, 'info', 1800);
+                                }
+                            });
+                            invListEl.appendChild(chip);
+                        });
+                    }
+                }
+
+                // 확대 편집창에서는 "문서 전체" 대신 "편집창 전체" 위주로 표시하되 3버튼 모두 활성 유지
+                const docScopeBtn = studio.querySelector('.ufs-scope-btn[data-scope="document"]');
+                if (docScopeBtn) {
+                    docScopeBtn.style.display = isFocused ? 'none' : '';
+                    studio.querySelector('#ufsScopeBar').style.gridTemplateColumns = isFocused ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))';
+                    if (isFocused && studioDraft.scope === 'document') {
+                        studioDraft.scope = 'container';
+                    }
+                }
+                syncStudioDraftControls();
+            }
+
+            function syncStudioDraftControls() {
+                const studio = document.getElementById('unifiedFormatStudio');
+                if (!studio) return;
+
+                studio.querySelectorAll('.ufs-scope-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.scope === studioDraft.scope);
+                });
+
+                const fontSel = document.getElementById('ufsFontSelect');
+                if (fontSel) fontSel.value = studioDraft.fontKey;
+                const sizeIn = document.getElementById('ufsSizeInput');
+                if (sizeIn && document.activeElement !== sizeIn) sizeIn.value = studioDraft.fontSize;
+                const lhSel = document.getElementById('ufsLineHeightSelect');
+                if (lhSel) lhSel.value = studioDraft.lineHeight;
+
+                studio.querySelectorAll('#ufsSizePresets .ufs-mini-pill').forEach(p => {
+                    p.classList.toggle('active', studioDraft.fontSize && String(studioDraft.fontSize) === p.dataset.size);
+                });
+
+                document.getElementById('ufsToggleBold')?.classList.toggle('active', studioDraft.bold === true);
+                document.getElementById('ufsToggleItalic')?.classList.toggle('active', studioDraft.italic === true);
+                document.getElementById('ufsToggleUnderline')?.classList.toggle('active', studioDraft.underline === true);
+                document.getElementById('ufsToggleStrike')?.classList.toggle('active', studioDraft.strike === true);
+
+                studio.querySelectorAll('#ufsTextColorSwatches .ufs-swatch').forEach(s => {
+                    s.classList.toggle('selected', (s.dataset.color || '').toLowerCase() === (studioDraft.textColor || '').toLowerCase());
+                });
+                studio.querySelectorAll('#ufsBgColorSwatches .ufs-swatch').forEach(s => {
+                    s.classList.toggle('selected', (s.dataset.bg || '').toLowerCase() === (studioDraft.bgColor || '').toLowerCase());
+                });
+            }
+
+            function resetStudioDraft(keepScope = true) {
+                const prevScope = studioDraft.scope;
+                studioDraft = {
+                    scope: keepScope ? prevScope : 'container',
+                    fontKey: '',
+                    fontSize: '',
+                    lineHeight: '',
+                    bold: null,
+                    italic: null,
+                    underline: null,
+                    strike: null,
+                    textColor: '',
+                    bgColor: ''
+                };
+                syncStudioDraftControls();
+            }
+
+            function openUnifiedFormatStudio(preferredScope) {
+                const studio = document.getElementById('unifiedFormatStudio');
+                if (!studio) return;
+
+                closeFloatFontPopover();
+                if (typeof closeColorPickerPopover === 'function') closeColorPickerPopover();
+
+                const info = inspectCurrentSelectionOrCursor();
+                if (preferredScope) {
+                    studioDraft.scope = preferredScope;
+                } else {
+                    studioDraft.scope = info.hasSelection ? 'selection' : 'container';
+                }
+
+                studio.classList.add('open');
+                studio.style.display = 'block';
+                studio.setAttribute('aria-hidden', 'false');
+                syncUnifiedStudioUi(info);
+                syncNormalLiveFormatBarUi(info);
+            }
+
+            function closeUnifiedFormatStudio() {
+                const studio = document.getElementById('unifiedFormatStudio');
+                if (!studio) return;
+                studio.classList.remove('open');
+                studio.style.display = 'none';
+                studio.setAttribute('aria-hidden', 'true');
+                refreshAllInspectorViews();
+            }
+
+            function syncMenuLiveBadge(info) {
+                const badge = document.getElementById('menuLiveFormatBadge');
+                if (!badge) return;
+                const fontTxt = info.isMixedFonts ? `혼합(${info.fonts.slice(0, 2).join(', ')})` : info.primaryFont;
+                const sizeTxt = info.isMixedSizes ? `${info.sizes[0]}~${info.sizes[info.sizes.length - 1]}px` : `${info.primarySize}px`;
+                badge.classList.toggle('is-foreign', info.isForeign);
+                badge.textContent = info.isForeign
+                    ? `⚠ 현재 서식: ${fontTxt} · ${sizeTxt} (외부/혼합)`
+                    : `✅ 현재 서식: ${fontTxt} · ${sizeTxt} (표준)`;
+            }
+
+            function syncAllControlValues() {
+                const stdSel = document.getElementById('standardFontFamilySelect');
+                if (stdSel) stdSel.value = settings.fontFamilyKey;
+                const sizeIn = document.getElementById('standardFontSizeInput');
+                if (sizeIn) sizeIn.value = settings.fontSize;
+                const pasteSel = document.getElementById('pasteModeSelect');
+                if (pasteSel) pasteSel.value = settings.pasteMode;
+
+                const fePasteBtn = document.getElementById('focusedPasteModeBtn');
+                if (fePasteBtn) {
+                    fePasteBtn.classList.remove('mode-smart', 'mode-original', 'mode-plain');
+                    fePasteBtn.classList.add('mode-' + settings.pasteMode);
+                    const map = { smart: '📋 스마트통일', original: '📋 원본유지', plain: '📋 순수텍스트' };
+                    fePasteBtn.textContent = map[settings.pasteMode] || map.smart;
+                }
+
+                ['menuPreserveEmphasisCheck', 'floatPreserveEmphasisCheck', 'ufsPreserveEmphasisCheck'].forEach(id => {
+                    const cb = document.getElementById(id);
+                    if (cb) cb.checked = settings.preserveEmphasis;
+                });
+            }
+
+            function refreshAllInspectorViews() {
+                const info = inspectCurrentSelectionOrCursor();
+                syncFloatingToolbarUi();
+                syncNormalLiveFormatBarUi(info);
+                syncFocusedEditorInspectorUi(info);
+                syncUnifiedStudioUi(info);
+                syncMenuLiveBadge(info);
+            }
+
+            function renderFloatFontPresets() {
+                const grid = document.getElementById('floatFontPresetGrid');
+                if (!grid) return;
+                grid.innerHTML = '';
+                FONT_PRESETS.forEach(preset => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'typo-font-option-btn';
+                    btn.dataset.fontKey = preset.key;
+                    btn.textContent = preset.label;
+                    btn.style.fontFamily = preset.css;
+                    btn.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); });
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (typeof applyStyleToSelection === 'function') {
+                            applyStyleToSelection('fontFamily', preset.css);
+                        }
+                        refreshAllInspectorViews();
+                        closeFloatFontPopover();
+                    });
+                    grid.appendChild(btn);
+                });
+            }
+
+            function openFloatFontPopover() {
+                const pop = document.getElementById('textFontFormatPopover');
+                const tb = document.getElementById('textFormatToolbar');
+                if (!pop || !tb) return;
+
+                if (typeof closeColorPickerPopover === 'function') closeColorPickerPopover();
+                const linkPop = document.getElementById('textLinkPopover');
+                if (linkPop) linkPop.style.display = 'none';
+
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && !sel.isCollapsed && typeof savedRange !== 'undefined') {
+                    savedRange = sel.getRangeAt(0).cloneRange();
+                }
+
+                tb.classList.add('interacting');
+                document.getElementById('floatFontFamilyBtn')?.classList.add('active');
+                syncFloatingToolbarUi();
+
+                const isMobile = window.innerWidth <= 600 || window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+                if (isMobile) {
+                    pop.classList.add('popover-above');
+                } else {
+                    const tbRect = tb.getBoundingClientRect();
+                    if (tbRect.bottom + 360 > window.innerHeight && tbRect.top > 360) pop.classList.add('popover-above');
+                    else pop.classList.remove('popover-above');
+                }
+                pop.style.display = 'block';
+            }
+
+            function closeFloatFontPopover() {
+                const pop = document.getElementById('textFontFormatPopover');
+                const tb = document.getElementById('textFormatToolbar');
+                if (pop) pop.style.display = 'none';
+                document.getElementById('floatFontFamilyBtn')?.classList.remove('active');
+                if (tb) tb.classList.remove('interacting');
+            }
+
+            function bindEvents() {
+                renderFloatFontPresets();
+
+                // 1. 플로팅 툴바 버튼 바인딩
+                const floatFontBtn = document.getElementById('floatFontFamilyBtn');
+                if (floatFontBtn) {
+                    floatFontBtn.addEventListener('mousedown', e => {
+                        e.preventDefault();
+                        const sel = window.getSelection();
+                        if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                    });
+                    floatFontBtn.addEventListener('click', e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const pop = document.getElementById('textFontFormatPopover');
+                        if (pop && pop.style.display !== 'none') closeFloatFontPopover();
+                        else openFloatFontPopover();
+                    });
+                }
+
+                const floatUnifyBtn = document.getElementById('floatBtnUnifyFormat');
+                if (floatUnifyBtn) {
+                    floatUnifyBtn.addEventListener('mousedown', e => {
+                        e.preventDefault();
+                        const sel = window.getSelection();
+                        if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                    });
+                    floatUnifyBtn.addEventListener('click', e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        unifySelection();
+                        closeFloatFontPopover();
+                    });
+                }
+
+                document.getElementById('fontPopoverCloseBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation(); closeFloatFontPopover();
+                });
+                document.getElementById('floatPopoverUnifySelBtn')?.addEventListener('mousedown', e => e.preventDefault());
+                document.getElementById('floatPopoverUnifySelBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation(); unifySelection(); closeFloatFontPopover();
+                });
+                document.getElementById('floatPopoverUnifyBoxBtn')?.addEventListener('mousedown', e => e.preventDefault());
+                document.getElementById('floatPopoverUnifyBoxBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation(); unifyContainer(); closeFloatFontPopover();
+                });
+                document.getElementById('floatPopoverOpenStudioBtn')?.addEventListener('mousedown', e => {
+                    e.preventDefault();
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                });
+                document.getElementById('floatPopoverOpenStudioBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    openUnifiedFormatStudio('selection');
+                });
+
+                // 2. 일반 화면 실시간 서식 바 바인딩
+                ['normalFormatInspectorChip', 'normalOpenStudioBtn'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.addEventListener('mousedown', e => {
+                        e.preventDefault();
+                        const sel = window.getSelection();
+                        if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                    });
+                    el.addEventListener('click', e => {
+                        e.preventDefault(); e.stopPropagation();
+                        const studio = document.getElementById('unifiedFormatStudio');
+                        if (studio && studio.classList.contains('open')) closeUnifiedFormatStudio();
+                        else openUnifiedFormatStudio();
+                    });
+                });
+                document.getElementById('normalQuickUnifyBtn')?.addEventListener('mousedown', e => {
+                    e.preventDefault();
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                });
+                document.getElementById('normalQuickUnifyBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed && contentArea && contentArea.contains(sel.anchorNode)) {
+                        unifySelection();
+                    } else {
+                        unifyContainer();
+                    }
+                });
+                document.getElementById('normalBarCloseBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    normalBarManuallyDismissed = true;
+                    const bar = document.getElementById('normalLiveFormatBar');
+                    if (bar) { bar.classList.remove('visible'); bar.style.display = 'none'; }
+                });
+
+                // 3. 확대 편집창 헤더 바인딩 (일반 화면과 동일한 통합 스튜디오 호출!)
+                document.getElementById('focusedFormatInspectorChip')?.addEventListener('mousedown', e => {
+                    e.preventDefault();
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                });
+                document.getElementById('focusedFormatInspectorChip')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    const studio = document.getElementById('unifiedFormatStudio');
+                    if (studio && studio.classList.contains('open')) closeUnifiedFormatStudio();
+                    else openUnifiedFormatStudio();
+                });
+
+                document.getElementById('focusedPasteModeBtn')?.addEventListener('mousedown', e => e.preventDefault());
+                document.getElementById('focusedPasteModeBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    const order = ['smart', 'original', 'plain'];
+                    settings.pasteMode = order[(order.indexOf(settings.pasteMode) + 1) % order.length];
+                    saveSettings();
+                    const names = { smart: '✨ 스마트 서식 통일 붙여넣기', original: '🌐 원본 웹 서식 유지 붙여넣기', plain: '📄 순수 텍스트 붙여넣기' };
+                    if (typeof showMessage === 'function') showMessage(`붙여넣기 모드: ${names[settings.pasteMode]}`, 'info', 2000);
+                });
+
+                document.getElementById('focusedUnifyFormatBtn')?.addEventListener('mousedown', e => {
+                    e.preventDefault();
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                });
+                document.getElementById('focusedUnifyFormatBtn')?.addEventListener('click', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    const surface = document.getElementById('focusedEditorSurface');
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed && surface && surface.contains(sel.anchorNode)) {
+                        unifySelection();
+                    } else if (surface) {
+                        unifyContainer(surface);
+                    }
+                    closeUnifiedFormatStudio();
+                });
+
+                // 4. 통합 서식 진단 · 부분/일괄 수정 스튜디오 내부 이벤트 바인딩
+                const studio = document.getElementById('unifiedFormatStudio');
+                if (studio) {
+                    studio.addEventListener('mousedown', e => {
+                        if (!e.target.closest('input, select, textarea')) e.preventDefault();
+                    });
+                    document.getElementById('ufsCloseBtn')?.addEventListener('click', closeUnifiedFormatStudio);
+                    document.getElementById('ufsResetFormBtn')?.addEventListener('click', () => resetStudioDraft(true));
+
+                    studio.querySelectorAll('.ufs-scope-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            studioDraft.scope = btn.dataset.scope;
+                            syncStudioDraftControls();
+                        });
+                    });
+
+                    document.getElementById('ufsFontSelect')?.addEventListener('change', e => {
+                        studioDraft.fontKey = e.target.value;
+                    });
+                    document.getElementById('ufsSizeInput')?.addEventListener('input', e => {
+                        studioDraft.fontSize = e.target.value;
+                        syncStudioDraftControls();
+                    });
+                    studio.querySelectorAll('#ufsSizePresets .ufs-mini-pill').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            studioDraft.fontSize = (studioDraft.fontSize === btn.dataset.size) ? '' : btn.dataset.size;
+                            syncStudioDraftControls();
+                        });
+                    });
+                    document.getElementById('ufsLineHeightSelect')?.addEventListener('change', e => {
+                        studioDraft.lineHeight = e.target.value;
+                    });
+
+                    ['bold', 'italic', 'underline', 'strike'].forEach(key => {
+                        const btn = studio.querySelector(`.ufs-style-toggle[data-style-key="${key}"]`);
+                        if (btn) {
+                            btn.addEventListener('click', () => {
+                                studioDraft[key] = (studioDraft[key] === true) ? null : true;
+                                syncStudioDraftControls();
+                            });
+                        }
+                    });
+                    document.getElementById('ufsClearEmphasisBtn')?.addEventListener('click', () => {
+                        studioDraft.bold = false;
+                        studioDraft.italic = false;
+                        studioDraft.underline = false;
+                        studioDraft.strike = false;
+                        syncStudioDraftControls();
+                        applyBatchOrPartialModifications();
+                        resetStudioDraft(true);
+                    });
+
+                    studio.querySelectorAll('#ufsTextColorSwatches .ufs-swatch').forEach(sw => {
+                        sw.addEventListener('click', () => {
+                            studioDraft.textColor = sw.dataset.color || '';
+                            syncStudioDraftControls();
+                        });
+                    });
+                    document.getElementById('ufsCustomTextColor')?.addEventListener('input', e => {
+                        studioDraft.textColor = e.target.value;
+                        syncStudioDraftControls();
+                    });
+
+                    studio.querySelectorAll('#ufsBgColorSwatches .ufs-swatch').forEach(sw => {
+                        sw.addEventListener('click', () => {
+                            studioDraft.bgColor = sw.dataset.bg || '';
+                            syncStudioDraftControls();
+                        });
+                    });
+                    document.getElementById('ufsCustomBgColor')?.addEventListener('input', e => {
+                        studioDraft.bgColor = e.target.value;
+                        syncStudioDraftControls();
+                    });
+
+                    document.getElementById('ufsApplyEditBtn')?.addEventListener('click', () => {
+                        if (applyBatchOrPartialModifications()) {
+                            resetStudioDraft(true);
+                            refreshAllInspectorViews();
+                        }
+                    });
+                    document.getElementById('ufsUnifyScopeBtn')?.addEventListener('click', () => {
+                        if (studioDraft.scope === 'selection') unifySelection();
+                        else if (studioDraft.scope === 'document') unifyWholeDocument();
+                        else unifyContainer();
+                        refreshAllInspectorViews();
+                    });
+                }
+
+                // 5. 메뉴 패널 표준 설정 및 통일 컨트롤 바인딩
+                document.getElementById('standardFontFamilySelect')?.addEventListener('change', e => {
+                    const preset = getPresetByKey(e.target.value);
+                    settings.fontFamilyKey = preset.key;
+                    settings.fontFamilyCss = preset.css;
+                    saveSettings();
+                });
+                document.getElementById('standardFontSizeInput')?.addEventListener('change', e => {
+                    settings.fontSize = Math.min(40, Math.max(10, parseInt(e.target.value, 10) || 16));
+                    saveSettings();
+                });
+                document.getElementById('pasteModeSelect')?.addEventListener('change', e => {
+                    settings.pasteMode = e.target.value;
+                    saveSettings();
+                });
+                ['menuPreserveEmphasisCheck', 'floatPreserveEmphasisCheck', 'ufsPreserveEmphasisCheck'].forEach(id => {
+                    document.getElementById(id)?.addEventListener('change', e => {
+                        settings.preserveEmphasis = e.target.checked;
+                        saveSettings();
+                    });
+                });
+
+                document.getElementById('menuOpenFormatStudioBtn')?.addEventListener('click', () => {
+                    openUnifiedFormatStudio();
+                });
+                document.getElementById('menuUnifySelectionBtn')?.addEventListener('mousedown', e => {
+                    e.preventDefault();
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) savedRange = sel.getRangeAt(0).cloneRange();
+                });
+                document.getElementById('menuUnifySelectionBtn')?.addEventListener('click', () => unifySelection());
+                document.getElementById('menuUnifyCurrentBoxBtn')?.addEventListener('mousedown', e => e.preventDefault());
+                document.getElementById('menuUnifyCurrentBoxBtn')?.addEventListener('click', () => unifyContainer());
+                document.getElementById('menuUnifyDocumentBtn')?.addEventListener('click', () => unifyWholeDocument());
+
+                // 6. 스마트 붙여넣기 바 닫기 & 호버 타이머 유지
+                const bar = document.getElementById('pasteQuickActionBar');
+                if (bar) {
+                    bar.addEventListener('mouseenter', () => clearTimeout(pasteBarTimer));
+                    bar.addEventListener('mouseleave', () => resetPasteBarTimer(5000));
+                }
+                document.getElementById('pasteQuickCloseBtn')?.addEventListener('click', hidePasteQuickBar);
+
+                // 7. 실시간 커서/선택/포커스 변경 시 일반 화면 & 확대 편집창 동시 갱신
+                const scheduleRefresh = () => {
+                    clearTimeout(inspectorDebounceTimer);
+                    inspectorDebounceTimer = setTimeout(() => { refreshAllInspectorViews(); }, 60);
+                };
+                document.addEventListener('selectionchange', scheduleRefresh);
+                document.addEventListener('keyup', scheduleRefresh);
+                document.addEventListener('focusin', (e) => {
+                    const box = e.target?.closest?.(NORMAL_EDITABLE_SELECTOR);
+                    if (box && typeof contentArea !== 'undefined' && contentArea.contains(box)) {
+                        lastActiveEditableBox = box;
+                        normalBarManuallyDismissed = false;
+                        scheduleRefresh();
+                    }
+                });
+                document.addEventListener('click', (e) => {
+                    const box = e.target?.closest?.(NORMAL_EDITABLE_SELECTOR);
+                    if (box && typeof contentArea !== 'undefined' && contentArea.contains(box)) {
+                        lastActiveEditableBox = box;
+                        normalBarManuallyDismissed = false;
+                    }
+                    const studioEl = document.getElementById('unifiedFormatStudio');
+                    if (studioEl && studioEl.classList.contains('open')) {
+                        const isInsideAllowed = studioEl.contains(e.target) ||
+                            e.target.closest?.('#normalLiveFormatBar, #focusedFormatInspectorChip, #floatPopoverOpenStudioBtn, #menuOpenFormatStudioBtn, #pasteQuickActionBar');
+                        if (!isInsideAllowed) {
+                            closeUnifiedFormatStudio();
+                        }
+                    }
+                    scheduleRefresh();
+                });
+            }
+
+            function mount(savedStateSettings) {
+                if (isMounted) return;
+                isMounted = true;
+                loadSettings(savedStateSettings);
+                bindEvents();
+                syncAllControlValues();
+                refreshAllInspectorViews();
+            }
+
+            function onFocusedEditorOpen() {
+                closeUnifiedFormatStudio();
+                syncAllControlValues();
+                refreshAllInspectorViews();
+            }
+
+            function onFocusedEditorClose() {
+                closeUnifiedFormatStudio();
+                if (activePasteSession && activePasteSession.targetContainer?.id === 'focusedEditorSurface') {
+                    hidePasteQuickBar();
+                }
+                refreshAllInspectorViews();
+            }
+
+            return Object.freeze({
+                mount,
+                getSettings: () => ({ ...settings }),
+                getStudioDraft: () => ({ ...studioDraft }),
+                inspectCurrentSelectionOrCursor,
+                normalizeHtmlString,
+                normalizeDomSubtree,
+                buildPlainTextFragment,
+                registerPasteSession,
+                switchPasteSessionMode,
+                applyBatchOrPartialModifications,
+                unifySelection,
+                unifyContainer,
+                unifyWholeDocument,
+                undoLastUnify,
+                openUnifiedFormatStudio,
+                closeUnifiedFormatStudio,
+                syncFloatingToolbarUi,
+                refreshAllInspectorViews,
+                onFocusedEditorOpen,
+                onFocusedEditorClose,
+                openFloatFontPopover,
+                closeFloatFontPopover,
+                hidePasteQuickBar
+            });
+        })();
+        window.TypographyUnifyEngine = TypographyUnifyEngine;
+        // =========================================================================
+        // END: 통합 타이포그래피·기존 서식 확인·부분/일괄 수정·스마트 붙여넣기 엔진
+        // =========================================================================
+
             ColumnShutterFeature.mount(window.__SAVED_APP_STATE__?.columnShutterState);
+            TypographyUnifyEngine.mount(window.__SAVED_APP_STATE__?.typographySettings);
             initializeDynamicContent();
             initializeTabMenu();
 
