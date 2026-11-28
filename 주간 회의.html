@@ -6748,9 +6748,9 @@
     color: #ffffff;
 }
 
-/* 일반 화면 전용 실시간 서식 바 (설정 ON 시에만 표시 · 기본값 OFF) */
-body:not(.live-format-bar-enabled) #normalLiveFormatBar,
-body:not(.live-format-bar-enabled) #focusedTypographyBar {
+/* 일반 화면 전용 실시간 서식 바 (설정 ON 시에만 표시 · 기본값 OFF)
+   ※ 확대 편집 화면의 #focusedTypographyBar 는 설정과 무관하게 항상 헤더 내부에 표시(ON) */
+body:not(.live-format-bar-enabled) #normalLiveFormatBar {
     display: none !important;
 }
 #normalLiveFormatBar {
@@ -7749,16 +7749,6 @@ body.focused-editor-active #pasteQuickActionBar {
         justify-content: flex-start !important;
         font-size: 12px !important;
     }
-    body:not(.live-format-bar-enabled) #focusedEditorHeader .focused-header-actions {
-        display: flex !important;
-        width: auto !important;
-        order: 0 !important;
-        justify-content: flex-end !important;
-    }
-    body:not(.live-format-bar-enabled) #focusedInsertImageBtn {
-        width: auto !important;
-        padding: 6px 12px !important;
-    }
     #focusedOpenStudioBtn,
     #focusedPasteModeBtn,
     #focusedUnifyFormatBtn,
@@ -8233,7 +8223,7 @@ body.focused-editor-active #pasteQuickActionBar {
                         </div>
                         <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0;">
                             <input type="checkbox" id="toggleLiveFormatBarOption">
-                            <label for="toggleLiveFormatBarOption" class="checkbox-label">실시간 서식 툴바 표시 (일반·확대 편집)</label>
+                            <label for="toggleLiveFormatBarOption" class="checkbox-label">일반 화면 실시간 서식 툴바 표시 (확대 편집 화면은 항상 ON)</label>
                             <p style="font-size: 11px; color: #64748b; margin: 4px 0 0 22px; line-height: 1.35;">
                                 기본값: OFF(숨김). ON 설정 시 입력창 선택 및 확대 편집 진입 시 서식 확인·수정·통일 툴바가 표시됩니다.
                             </p>
@@ -21489,8 +21479,8 @@ function ensureImageWrapperStructure(wrapper) {
                 if (announce && typeof showMessage === 'function') {
                     showMessage(
                         settings.showLiveFormatBar
-                            ? '실시간 서식 툴바 표시가 ON으로 설정되었습니다.'
-                            : '실시간 서식 툴바 표시가 OFF(숨김)로 설정되었습니다.',
+                            ? '일반 화면 실시간 서식 툴바가 ON으로 설정되었습니다. (확대 편집 화면은 항상 ON)'
+                            : '일반 화면 실시간 서식 툴바가 OFF(숨김)로 설정되었습니다. (확대 편집 화면은 항상 ON)',
                         'success',
                         2200
                     );
@@ -23145,7 +23135,6 @@ function ensureImageWrapperStructure(wrapper) {
 
             function syncFocusedEditorInspectorUi(info) {
                 if (!isFocusedEditorActive()) return;
-                if (settings.showLiveFormatBar !== true) return;
                 const hasAnyForeign = info.isForeign || info.boxHasForeign === true;
 
                 const chip = document.getElementById('focusedFormatInspectorChip');
@@ -23432,7 +23421,7 @@ function ensureImageWrapperStructure(wrapper) {
                 const isFloatTbVisible = Boolean(floatTb && floatTb.style.display !== 'none');
                 const isMenuOpen = Boolean(typeof menuPanel !== 'undefined' && menuPanel && menuPanel.style.display === 'flex');
                 const needsNormalBar = showBar && !isFocused && !normalBarManuallyDismissed && Boolean(lastActiveEditableBox && lastActiveEditableBox.isConnected);
-                const needsFocusedBar = showBar && isFocused;
+                const needsFocusedBar = isFocused; // 확대 편집 화면은 항상 ON
                 return { needsNormalBar, needsFocusedBar, isStudioOpen, isFloatTbVisible, isMenuOpen };
             }
 
